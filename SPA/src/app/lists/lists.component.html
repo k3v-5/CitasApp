@@ -1,53 +1,65 @@
-<div class="text-center mt-3">
-  <h2>
-    {{ predicate === "liked" ? "Quienes me gustan" : "A quienes les gusto" }}
-  </h2>
-</div>
+<section class="fade-up">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">
+        <span class="status-dot pink"></span>
+        Conexiones
+      </span>
+      <h1 class="page-title">
+        {{ predicate === "liked" ? "Quienes me gustan" : "A quienes les gusto" }}
+      </h1>
+      <p class="page-subtitle tabular" *ngIf="pagination">
+        {{ pagination.totalItems }} {{ pagination.totalItems === 1 ? "perfil" : "perfiles" }} en esta lista
+      </p>
+    </div>
 
-<div class="container mt-3">
-  <div class="d-flex">
-    <div class="btn-group" name="predicate">
+    <div class="segmented" aria-label="Tipo de lista">
       <button
-        class="btn btn-primary"
-        btnRadio="liked"
-        [(ngModel)]="predicate"
-        (click)="onPredicateChange()"
+        type="button"
+        class="segmented-btn"
+        [class.active]="predicate === 'liked'"
+        (click)="setPredicate('liked')"
       >
         Quienes me gustan
       </button>
       <button
-        class="btn btn-primary"
-        btnRadio="likedBy"
-        [(ngModel)]="predicate"
-        (click)="onPredicateChange()"
+        type="button"
+        class="segmented-btn"
+        [class.active]="predicate === 'likedBy'"
+        (click)="setPredicate('likedBy')"
       >
         A quienes les gusto
       </button>
     </div>
   </div>
 
-  <div class="row mt-3">
-    <div class="col-2" *ngFor="let member of members">
-      <app-member-card [member]="member"></app-member-card>
-    </div>
+  <div class="members-grid" *ngIf="members && members.length > 0">
+    <app-member-card *ngFor="let member of members" [member]="member"></app-member-card>
   </div>
-</div>
 
-<div
-  class="d-flex justify-content-center"
-  *ngIf="pagination && members && members.length > 0"
->
-  <pagination
-    [boundaryLinks]="true"
-    [totalItems]="pagination.totalItems"
-    [itemsPerPage]="pagination.itemsPerPage"
-    [maxSize]="10"
-    [(ngModel)]="pagination.currentPage"
-    (pageChanged)="pageChanged($event)"
-    previousText="&lsaquo;"
-    nextText="&rsaquo;"
-    firstText="&laquo;"
-    lastText="&raquo;"
-  >
-  </pagination>
-</div>
+  <div class="empty-state" *ngIf="!members || members.length === 0">
+    <div class="empty-state-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c-2 4.5-9 9-9 9z"/>
+      </svg>
+    </div>
+    <h3>Lista vacía por ahora</h3>
+    <p>
+      {{
+        predicate === "liked"
+          ? "Explora perfiles y dale Me gusta a alguien para guardarlo aquí."
+          : "Cuando alguien te dé Me gusta, aparecerá en esta vista."
+      }}
+    </p>
+    <a routerLink="/members" class="btn btn-neon btn-sm">Ir a Parejas</a>
+  </div>
+
+  <div class="pager-wrap" *ngIf="pagination && members && members.length > 0">
+    <app-pagination
+      [totalItems]="pagination.totalItems"
+      [itemsPerPage]="pagination.itemsPerPage"
+      [currentPage]="pagination.currentPage"
+      (pageChanged)="pageChanged($event)"
+    ></app-pagination>
+  </div>
+</section>

@@ -1,0 +1,245 @@
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 48px;
+  min-height: calc(100vh - 180px);
+  padding: 24px 0;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-title {
+  font-size: clamp(2.3rem, 5vw, 3.85rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+.hero-lead {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.65;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+  padding-top: 12px;
+}
+
+.stat-pill {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stat-pill strong {
+  font-size: 18px;
+  color: var(--accent-text);
+}
+
+.stat-pill span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Visual Card Stack */
+.hero-visual {
+  position: relative;
+  height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.orb-pink {
+  width: 240px;
+  height: 240px;
+  background: var(--primary);
+  top: 24px;
+  right: 26px;
+}
+
+.orb-cyan {
+  width: 220px;
+  height: 220px;
+  background: var(--accent);
+  bottom: 24px;
+  left: 20px;
+}
+
+.preview-card {
+  position: absolute;
+  width: 260px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(16, 20, 42, 0.9);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.85);
+}
+
+.preview-back {
+  transform: translate(84px, 36px) rotate(9deg);
+  opacity: 0.82;
+}
+
+.preview-front {
+  transform: translate(-54px, -24px) rotate(-4deg);
+  border-color: rgba(255, 46, 147, 0.45);
+  box-shadow: 0 0 42px -12px rgba(255, 46, 147, 0.45), 0 28px 60px -18px rgba(0, 0, 0, 0.85);
+}
+
+.preview-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(7, 9, 20, 0.82);
+  border: 1px solid rgba(34, 245, 168, 0.4);
+  color: var(--success);
+}
+
+.preview-avatar {
+  height: 250px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.avatar-pink {
+  background: linear-gradient(155deg, #2b1840 0%, #7d1a5f 52%, #ff2e93 100%);
+}
+
+.avatar-cyan {
+  background: linear-gradient(155deg, #0d223c 0%, #145374 52%, #00e5ff 100%);
+}
+
+.preview-monogram {
+  font-size: 76px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.25);
+  letter-spacing: -0.05em;
+}
+
+.preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 4px;
+}
+
+.preview-meta-right {
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 2px;
+}
+
+.preview-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.preview-city {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.preview-heart {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gradient-pink);
+  color: #fff;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-pink);
+}
+
+/* Register stage */
+.register-stage {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 40px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: auto;
+    padding-top: 12px;
+  }
+
+  .hero-visual {
+    height: 330px;
+  }
+
+  .preview-card {
+    width: 196px;
+  }
+
+  .preview-back {
+    transform: translate(62px, 24px) rotate(7deg);
+  }
+
+  .preview-front {
+    transform: translate(-44px, -20px) rotate(-4deg);
+  }
+
+  .preview-avatar {
+    height: 185px;
+  }
+
+  .register-card {
+    padding: 22px;
+  }
+}

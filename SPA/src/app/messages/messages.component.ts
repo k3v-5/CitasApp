@@ -11,7 +11,7 @@ import { MessageService } from "../_services/message.service";
 export class MessagesComponent implements OnInit {
   messages?: Message[];
   pagination?: Pagination;
-  container = "Unread";
+  container: "Unread" | "Inbox" | "Outbox" = "Unread";
   pageNumber = 1;
   pageSize = 5;
   loading = false;
@@ -22,7 +22,9 @@ export class MessagesComponent implements OnInit {
     this.loadMessages();
   }
 
-  onContainerChange() {
+  setContainer(container: "Unread" | "Inbox" | "Outbox") {
+    if (this.container === container) return;
+    this.container = container;
     this.pageNumber = 1;
     this.loadMessages();
   }
@@ -54,7 +56,8 @@ export class MessagesComponent implements OnInit {
       },
     });
   }
-  pageChanged(event: any) {
+
+  pageChanged(event: { page: number }) {
     if (this.pageNumber !== event.page) {
       this.pageNumber = event.page;
       this.loadMessages();

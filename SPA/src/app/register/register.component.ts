@@ -91,6 +91,9 @@ export class RegisterComponent implements OnInit {
 
   private getDateOnly(dob: string | Date | undefined): string | undefined {
     if (!dob) return undefined;
+    if (typeof dob === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dob)) {
+      return dob;
+    }
     const theDob = new Date(dob);
     const year = theDob.getFullYear();
     const month = String(theDob.getMonth() + 1).padStart(2, "0");

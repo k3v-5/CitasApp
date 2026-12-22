@@ -1,22 +1,23 @@
-<div class="mb-3">
+<div class="field">
+  <label class="field-label" *ngIf="label" [attr.for]="label">{{ label }}</label>
   <input
-    type="{{ type }}"
+    [id]="label || null"
+    [type]="type"
     [class.is-invalid]="control.touched && control.invalid"
-    class="form-control"
+    class="input"
     [formControl]="control"
-    placeholder="{{ label }}"
+    [placeholder]="label"
   />
-  <div class="invalid-feedback" *ngIf="control.errors?.['required']">
+  <span class="field-error" *ngIf="control.touched && control.errors?.['required']">
     Debes ingresar tu {{ label }}
-  </div>
-  <div class="invalid-feedback" *ngIf="control.errors?.['minlength']">
-    {{ label }} debe tener minimo {{control.errors?.['minlength'].requiredLength}} caracteres
-  </div>
-  <div class="invalid-feedback" *ngIf="control.errors?.['maxlength']">
-    {{ label }} debe tener maximo
-    {{control.errors?.['maxlength'].requiredLength}} caracteres
-  </div>
-  <div class="invalid-feedback" *ngIf="control.errors?.['notMatching']">
+  </span>
+  <span class="field-error" *ngIf="control.touched && control.errors?.['minlength']">
+    {{ label }} debe tener mínimo {{ control.errors?.['minlength'].requiredLength }} caracteres
+  </span>
+  <span class="field-error" *ngIf="control.touched && control.errors?.['maxlength']">
+    {{ label }} debe tener máximo {{ control.errors?.['maxlength'].requiredLength }} caracteres
+  </span>
+  <span class="field-error" *ngIf="control.touched && control.errors?.['notMatching']">
     Las contraseñas no coinciden
-  </div>
+  </span>
 </div>

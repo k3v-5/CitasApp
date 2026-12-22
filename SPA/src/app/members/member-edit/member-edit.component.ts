@@ -1,4 +1,4 @@
-import { Component, HostListener, ViewChild } from "@angular/core";
+import { Component, HostListener, OnInit, ViewChild } from "@angular/core";
 import { NgForm } from "@angular/forms";
 import { ToastrService } from "ngx-toastr";
 import { take } from "rxjs";
@@ -12,7 +12,7 @@ import { MembersService } from "src/app/_services/members.service";
   templateUrl: "./member-edit.component.html",
   styleUrls: ["./member-edit.component.css"],
 })
-export class MemberEditComponent {
+export class MemberEditComponent implements OnInit {
   @ViewChild("editForm") editForm: NgForm | undefined;
   @HostListener("window:beforeunload", ["$event"]) unloadNotification(
     $event: any
@@ -21,8 +21,10 @@ export class MemberEditComponent {
       $event.returnValue = true;
     }
   }
+
   member: Member | undefined;
   user: User | null = null;
+  activeTab: "perfil" | "fotos" = "perfil";
 
   constructor(
     private accountService: AccountService,
@@ -40,7 +42,6 @@ export class MemberEditComponent {
 
   loadMember(): void {
     if (!this.user) return;
-
     this.membersService.getMember(this.user.username).subscribe({
       next: (member) => (this.member = member),
     });

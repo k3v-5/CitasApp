@@ -1,9 +1,14 @@
 <ngx-spinner type="square-jelly-box">
-  <h3>Cargando...</h3>
+  <div class="spinner-label">Cargando...</div>
 </ngx-spinner>
 
-<app-nav>{{ title }}</app-nav>
+<app-nav></app-nav>
 
-<div class="container" style="margin-top: 100px">
-  <router-outlet></router-outlet>
-</div>
+<main
+  class="app-main"
+  [class.with-rail]="(accountService.currentUser$ | async) !== null"
+>
+  <div class="container-app">
+    <router-outlet></router-outlet>
+  </div>
+</main>

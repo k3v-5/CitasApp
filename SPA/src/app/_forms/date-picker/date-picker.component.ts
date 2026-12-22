@@ -1,6 +1,5 @@
 import { Component, Input, Self } from "@angular/core";
 import { ControlValueAccessor, FormControl, NgControl } from "@angular/forms";
-import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 
 @Component({
   selector: "app-date-picker",
@@ -10,21 +9,24 @@ import { BsDatepickerConfig } from "ngx-bootstrap/datepicker";
 export class DatePickerComponent implements ControlValueAccessor {
   @Input() label = "";
   @Input() maxDate: Date | undefined;
-  bsConfig: Partial<BsDatepickerConfig> | undefined;
 
   constructor(@Self() public ngControl: NgControl) {
     this.ngControl.valueAccessor = this;
-    this.bsConfig = {
-      containerClass: "theme-red",
-      dateInputFormat: "DD MMMM YYYY",
-    };
   }
 
-  writeValue(obj: any): void {}
+  get maxDateIso(): string | null {
+    if (!this.maxDate) return null;
+    const y = this.maxDate.getFullYear();
+    const m = String(this.maxDate.getMonth() + 1).padStart(2, "0");
+    const d = String(this.maxDate.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
 
-  registerOnChange(fn: any): void {}
+  writeValue(_obj: any): void {}
 
-  registerOnTouched(fn: any): void {}
+  registerOnChange(_fn: any): void {}
+
+  registerOnTouched(_fn: any): void {}
 
   get control(): FormControl {
     return this.ngControl.control as FormControl;

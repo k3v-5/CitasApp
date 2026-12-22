@@ -1,37 +1,52 @@
-import { Component, OnInit } from '@angular/core';
-import { AccountService } from '../_services/account.service';
-import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { Component, ElementRef, HostListener } from "@angular/core";
+import { AccountService } from "../_services/account.service";
+import { Router } from "@angular/router";
 
 @Component({
-  selector: 'app-nav',
-  templateUrl: './nav.component.html',
-  styleUrls: ['./nav.component.css']
+  selector: "app-nav",
+  templateUrl: "./nav.component.html",
+  styleUrls: ["./nav.component.css"],
 })
-export class NavComponent implements OnInit {
-  model: any = {};
+export class NavComponent {
+  model: { username: string; password: string } = { username: "", password: "" };
+  menuOpen = false;
+  mobileLoginOpen = false;
 
+  constructor(
+    public accountService: AccountService,
+    private router: Router,
+    private elRef: ElementRef
+  ) {}
 
-
-  constructor(public accountService: AccountService, private router: Router,
-    private toastr: ToastrService) { }
-
-  ngOnInit(): void {
-    
+  @HostListener("document:click", ["$event"])
+  onDocumentClick(event: Event): void {
+    if (!this.elRef.nativeElement.contains(event.target)) {
+      this.menuOpen = false;
+    }
   }
 
   login(): void {
+    if (!this.model.username?.trim() || !this.model.password) return;
     this.accountService.login(this.model).subscribe({
       next: () => {
-        this.model = {};
-        this.router.navigateByUrl('/members');
+        this.model = { username: "", password: "" };
+        this.mobileLoginOpen = false;
+        this.router.navigateByUrl("/members");
       },
     });
   }
 
-  logout(): void {
-    this.accountService.logout();
-    this.router.navigateByUrl("/");    
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
   }
 
+  toggleMobileLogin(): void {
+    this.mobileLoginOpen = !this.mobileLoginOpen;
+  }
+
+  logout(): void {
+    this.menuOpen = false;
+    this.accountService.logout();
+    this.router.navigateByUrl("/");
+  }
 }

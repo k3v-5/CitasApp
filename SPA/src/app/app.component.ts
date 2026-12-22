@@ -10,7 +10,8 @@ import { User } from "./_models/user";
 export class AppComponent implements OnInit {
   title = "Citas App";
 
-  constructor(private accountService: AccountService) {}
+  constructor(public accountService: AccountService) {}
+
   ngOnInit(): void {
     this.setCurrentUser();
   }

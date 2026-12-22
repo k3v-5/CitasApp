@@ -1,7 +1,6 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnInit, ViewChild } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
-import { TabDirective, TabsModule, TabsetComponent } from "ngx-bootstrap/tabs";
+import { Component, OnInit } from "@angular/core";
+import { ActivatedRoute, RouterModule } from "@angular/router";
 import { Member } from "src/app/_models/member";
 import { MembersService } from "src/app/_services/members.service";
 import { GalleryItem, GalleryModule, ImageItem } from "ng-gallery";
@@ -18,17 +17,16 @@ import { ToastrService } from "ngx-toastr";
   styleUrls: ["./member-detail.component.css"],
   imports: [
     CommonModule,
-    TabsModule,
+    RouterModule,
     GalleryModule,
     TimeagoModule,
     MemberMessagesComponent,
   ],
 })
 export class MemberDetailComponent implements OnInit {
-  @ViewChild("memberTabs", { static: true }) memberTabs?: TabsetComponent;
   member: Member = {} as Member;
   images: GalleryItem[] = [];
-  activeTab?: TabDirective;
+  activeTab: "Acerca" | "Intereses" | "Fotografías" | "Mensajes" = "Acerca";
   messages: Message[] = [];
 
   constructor(
@@ -44,12 +42,17 @@ export class MemberDetailComponent implements OnInit {
         this.member = data["member"];
         this.images = [];
         this.getImages();
+        if (this.activeTab === "Mensajes") {
+          this.loadMessages();
+        }
       },
     });
 
     this.route.queryParams.subscribe({
       next: (params) => {
-        params["tab"] && this.selectTab(params["tab"]);
+        if (params["tab"]) {
+          this.selectTab(params["tab"]);
+        }
       },
     });
   }
@@ -60,10 +63,17 @@ export class MemberDetailComponent implements OnInit {
     });
   }
 
-  onTabActivated(data: TabDirective) {
-    this.activeTab = data;
-    if (this.activeTab.heading === "Mensajes") {
+  selectTab(tab: string) {
+    const normalized = tab.toLowerCase();
+    if (normalized.includes("mensaje")) {
+      this.activeTab = "Mensajes";
       this.loadMessages();
+    } else if (normalized.includes("interes")) {
+      this.activeTab = "Intereses";
+    } else if (normalized.includes("foto")) {
+      this.activeTab = "Fotografías";
+    } else {
+      this.activeTab = "Acerca";
     }
   }
 
@@ -72,13 +82,6 @@ export class MemberDetailComponent implements OnInit {
       this.messageService.getMessageThread(this.member.userName).subscribe({
         next: (messages) => (this.messages = messages),
       });
-    }
-  }
-
-  selectTab(heading: string) {
-    const tab = this.memberTabs?.tabs.find((x) => x.heading === heading);
-    if (tab) {
-      tab.active = true;
     }
   }
 

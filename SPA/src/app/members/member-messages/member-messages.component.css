@@ -1,19 +1,120 @@
-.card {
-  border: none;
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 360px;
 }
 
-.chat {
+.chat-stream {
+  flex: 1;
+  padding: 18px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.chat-empty {
+  height: 100%;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.chat-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.chat li {
-  margin-bottom: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1px dotted #b3a9a9;
+.chat-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
 }
 
-.rounded-circle {
-  max-height: 50px;
+.chat-row.outgoing {
+  flex-direction: row-reverse;
+}
+
+.chat-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+}
+
+.chat-bubble-wrap {
+  max-width: 74%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.chat-row.outgoing .chat-bubble-wrap {
+  align-items: flex-end;
+}
+
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.chat-row.outgoing .chat-bubble {
+  border-radius: 16px 16px 4px 16px;
+  background: var(--gradient-pink);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 22px -10px rgba(255, 46, 147, 0.75);
+}
+
+.chat-meta {
+  font-size: 11px;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.meta-unread {
+  color: var(--accent-text);
+}
+
+.meta-read {
+  color: var(--success);
+}
+
+.chat-composer {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.composer-input {
+  flex: 1;
+}
+
+@media (max-width: 520px) {
+  .chat-bubble-wrap {
+    max-width: 82%;
+  }
 }

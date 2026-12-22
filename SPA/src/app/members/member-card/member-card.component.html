@@ -1,41 +1,63 @@
-<div class="card mb-4" *ngIf="member">
-  <div class="card-img-wrapper">
-    <img
-      src="{{ member.photoUrl || './assets/user.png' }}"
-      alt="{{ member.knownAs }}"
-      class="card-img-top"
-    />
+<article class="mcard" *ngIf="member">
+  <div class="mcard-media">
+    <a [routerLink]="['/members', member.userName]" class="mcard-img-link">
+      <img
+        [src]="member.photoUrl || './assets/user.png'"
+        [alt]="member.knownAs"
+        class="mcard-img"
+      />
+      <div class="mcard-vignette"></div>
+    </a>
 
-    <ul class="list-inline member-icons animate text-center">
-      <li class="list-inline-item">
-        <button
-          routerLink="/members/{{ member.userName }}"
-          class="btn btn-primary"
-        >
-          <i class="fa fa-user"></i>
-        </button>
-      </li>
-      <li class="list-inline-item">
-        <button (click)="addLike(member)" class="btn btn-primary">
-          <i class="fa fa-heart"></i>
-        </button>
-      </li>
-      <li class="list-inline-item">
-        <button
-          routerLink="/members/{{ member.userName }}"
-          [queryParams]="{ tab: 'Mensajes' }"
-          class="btn btn-primary"
-        >
-          <i class="fa fa-envelope"></i>
-        </button>
-      </li>
-    </ul>
+    <div class="mcard-actions">
+      <button
+        type="button"
+        class="action-orb"
+        [routerLink]="['/members', member.userName]"
+        title="Ver perfil"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20a8 8 0 0 1 16 0"/>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="action-orb orb-like"
+        (click)="addLike(member)"
+        title="Me gusta"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21s-7.2-4.6-9.5-9.2C.9 8.5 3.1 4.8 6.8 4.8c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.7 0 5.9 3.7 4.3 7-2.3 4.6-9.5 9.2-9.5 9.2z"/>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="action-orb orb-msg"
+        [routerLink]="['/members', member.userName]"
+        [queryParams]="{ tab: 'Mensajes' }"
+        title="Enviar mensaje"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+    </div>
   </div>
-  <div class="card-body p-1">
-    <h6 class="card-title text-center mb-1">
-      <i class="fa fa-user me-2"></i>
-      {{ member.knownAs }} - {{ member.age }}
-    </h6>
-    <p class="card-text text-muted text-center">{{ member.city }}</p>
+
+  <div class="mcard-body">
+    <a [routerLink]="['/members', member.userName]" class="mcard-title">
+      <span class="mcard-name">{{ member.knownAs }}</span>
+      <span class="mcard-age tabular">{{ member.age }}</span>
+    </a>
+    <p class="mcard-city">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>{{ member.city }}</span>
+    </p>
   </div>
-</div>
+</article>
