@@ -1,71 +1,222 @@
-<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-primary">
-  <div class="container">
-    <a class="navbar-brand" routerLink="/" routerLinkActive="active"
-      >Mi Primera Cita</a
-    >
-    <ul class="navbar-nav me-auto mb-2 mb-md-0">
-      <ng-container *ngIf="accountService.currentUser$ | async">
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/members" routerLinkActive="active"
-            >Parejas</a
-          >
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/lists" routerLinkActive="active"
-            >Listas</a
-          >
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/messages" routerLinkActive="active"
-            >Mensajes</a
-          >
-        </li>
-      </ng-container>
-      <li class="nav-item">
-        <a class="nav-link" routerLink="/errors" routerLinkActive="active"
-          >Errors</a
-        >
-      </li>
-    </ul>
-    <div
-      class="dropdown"
-      *ngIf="accountService.currentUser$ | async as user"
-      dropdown
-    >
-      <img src="{{ user.photoUrl || './assets/user.png' }}" alt="User photo" />
+<!-- Logged-in Desktop Left Icon Rail + Mobile Header & Bottom Dock -->
+<ng-container *ngIf="accountService.currentUser$ | async as user; else guestNav">
+  <!-- Desktop Rail -->
+  <aside class="neon-rail" aria-label="Navegación principal">
+    <a class="rail-brand" routerLink="/members" title="CitasApp">
+      <span class="brand-glyph">C</span>
+    </a>
+
+    <nav class="rail-links">
       <a
-        class="dropdown-toggle text-light text-decoration-none ms-1"
-        dropdownToggle
+        class="rail-item"
+        routerLink="/members"
+        routerLinkActive="active"
+        title="Parejas"
       >
-        Bienvenido {{ user.knownAs || user.username }}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c-2 4.5-9 9-9 9z"/>
+        </svg>
+        <span>Parejas</span>
       </a>
-      <div class="dropdown-menu" *dropdownMenu>
-        <a class="dropdown-item" routerLink="/member/edit">Perfil</a>
-        <a class="dropdown-item" (click)="logout()">Salir</a>
+
+      <a
+        class="rail-item"
+        routerLink="/lists"
+        routerLinkActive="active"
+        title="Listas"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M19 8v6M22 11h-6"/>
+        </svg>
+        <span>Listas</span>
+      </a>
+
+      <a
+        class="rail-item"
+        routerLink="/messages"
+        routerLinkActive="active"
+        title="Mensajes"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Chat</span>
+      </a>
+
+      <a
+        class="rail-item"
+        routerLink="/member/edit"
+        routerLinkActive="active"
+        title="Mi perfil"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20a8 8 0 0 1 16 0"/>
+        </svg>
+        <span>Perfil</span>
+      </a>
+
+      <a
+        class="rail-item rail-item-subtle"
+        routerLink="/errors"
+        routerLinkActive="active"
+        title="Diagnóstico"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 9v4M12 17h.01"/>
+          <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+        </svg>
+        <span>Debug</span>
+      </a>
+    </nav>
+
+    <div class="rail-footer">
+      <button
+        type="button"
+        class="rail-avatar-btn"
+        (click)="toggleMenu()"
+        [title]="user.knownAs || user.username"
+      >
+        <img
+          [src]="user.photoUrl || './assets/user.png'"
+          [alt]="user.knownAs || user.username"
+        />
+        <span class="avatar-status"></span>
+      </button>
+
+      <div class="user-popover" *ngIf="menuOpen">
+        <div class="popover-head">
+          <strong>{{ user.knownAs || user.username }}</strong>
+          <span>@{{ user.username }}</span>
+        </div>
+        <a routerLink="/member/edit" class="popover-item" (click)="menuOpen = false">
+          Editar perfil
+        </a>
+        <button type="button" class="popover-item danger" (click)="logout()">
+          Cerrar sesión
+        </button>
       </div>
     </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-topbar">
+    <a class="brand-lockup" routerLink="/members">
+      <span class="brand-glyph small">C</span>
+      <span class="brand-name">Citas<span>App</span></span>
+    </a>
+
+    <div class="mobile-user">
+      <span class="mobile-greeting">{{ user.knownAs || user.username }}</span>
+      <button type="button" class="icon-logout" (click)="logout()" title="Salir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Bottom Dock -->
+  <nav class="mobile-dock" aria-label="Navegación móvil">
+    <a class="dock-item" routerLink="/members" routerLinkActive="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c-2 4.5-9 9-9 9z"/>
+      </svg>
+      <span>Parejas</span>
+    </a>
+    <a class="dock-item" routerLink="/lists" routerLinkActive="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M19 8v6M22 11h-6"/>
+      </svg>
+      <span>Listas</span>
+    </a>
+    <a class="dock-item" routerLink="/messages" routerLinkActive="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Chat</span>
+    </a>
+    <a class="dock-item" routerLink="/member/edit" routerLinkActive="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20a8 8 0 0 1 16 0"/>
+      </svg>
+      <span>Perfil</span>
+    </a>
+  </nav>
+</ng-container>
+
+<!-- Logged-out Floating Topbar -->
+<ng-template #guestNav>
+  <header class="guest-topbar">
+    <div class="guest-topbar-inner">
+      <a class="brand-lockup" routerLink="/">
+        <span class="brand-glyph small">C</span>
+        <span class="brand-name">Citas<span>App</span></span>
+      </a>
+
+      <form
+        #loginForm="ngForm"
+        class="guest-login-form"
+        (ngSubmit)="login()"
+        autocomplete="off"
+      >
+        <input
+          name="username"
+          [(ngModel)]="model.username"
+          class="input input-compact"
+          type="text"
+          placeholder="Usuario"
+        />
+        <input
+          name="password"
+          [(ngModel)]="model.password"
+          class="input input-compact"
+          type="password"
+          placeholder="Contraseña"
+        />
+        <button class="btn btn-neon btn-sm" type="submit">Ingresar</button>
+      </form>
+
+      <div class="guest-actions">
+        <a class="btn btn-ghost btn-sm" routerLink="/errors">Errors</a>
+        <button
+          type="button"
+          class="btn btn-cyan btn-sm mobile-login-toggle"
+          (click)="toggleMobileLogin()"
+        >
+          {{ mobileLoginOpen ? "Cerrar" : "Entrar" }}
+        </button>
+      </div>
+    </div>
+
     <form
-      *ngIf="!(accountService.currentUser$ | async)"
-      #loginForm="ngForm"
-      class="d-flex"
+      *ngIf="mobileLoginOpen"
+      class="mobile-login-panel"
       (ngSubmit)="login()"
       autocomplete="off"
     >
       <input
-        name="username"
+        name="mobileUsername"
         [(ngModel)]="model.username"
-        class="form-control me-2"
+        class="input"
         type="text"
-        placeholder="Username"
+        placeholder="Usuario"
       />
       <input
-        name="password"
+        name="mobilePassword"
         [(ngModel)]="model.password"
-        class="form-control me-2"
+        class="input"
         type="password"
-        placeholder="Password"
+        placeholder="Contraseña"
       />
-      <button class="btn btn-success" type="submit">Ingresar</button>
+      <button class="btn btn-neon btn-block" type="submit">Ingresar</button>
     </form>
-  </div>
-</nav>
+  </header>
+</ng-template>

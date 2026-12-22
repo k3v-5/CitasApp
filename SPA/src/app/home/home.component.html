@@ -1,20 +1,88 @@
-<div class="container mt-5">
-    <div *ngIf="!registerMode" style="text-align: center;">
-        <h1> Encuentra tu pareja perfecta</h1>
-        <p class="lead">Registrate para ver tus potenciales parejas</p>
-        <div class="text-center">
-            <button (click)="registerToggle()" class="btn btn-primary btn-lg me-2">Registrarme</button>
-            <button class="btn btn-info btn-lg"> Conocer más</button>
+<section class="hero-grid fade-up" *ngIf="!registerMode">
+  <div class="hero-copy">
+    <span class="chip chip-cyan">
+      <span class="status-dot cyan"></span>
+      Edición Cyber Néon Tokio
+    </span>
 
-        </div>
+    <h1 class="hero-title">
+      Encuentra tu pareja <span class="text-gradient">perfecta</span>
+    </h1>
+
+    <p class="hero-lead">
+      Regístrate para descubrir perfiles reales, conectar por afinidad y conversar en tiempo real dentro de una interfaz diseñada para destacar de noche.
+    </p>
+
+    <div class="hero-cta">
+      <button
+        *ngIf="!(accountService.currentUser$ | async)"
+        type="button"
+        (click)="registerToggle()"
+        class="btn btn-neon btn-lg"
+      >
+        Crear mi cuenta
+      </button>
+      <a
+        *ngIf="accountService.currentUser$ | async"
+        routerLink="/members"
+        class="btn btn-neon btn-lg"
+      >
+        Explorar parejas
+      </a>
+      <button type="button" (click)="registerToggle()" class="btn btn-cyan btn-lg">
+        {{ (accountService.currentUser$ | async) ? "Registrar otro perfil" : "Conocer más" }}
+      </button>
     </div>
 
-    <div *ngIf="registerMode" class="container">
-        <div class="row justify-content-center">
-            <div class="col-4">
-                <app-register (cancelRegister)="cancelRegisterMode($event)">
-                </app-register>
-            </div>
-        </div>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <strong class="tabular">100%</strong>
+        <span>Perfiles reales</span>
+      </div>
+      <div class="stat-pill">
+        <strong class="tabular">HD</strong>
+        <span>Galería de fotos</span>
+      </div>
+      <div class="stat-pill">
+        <strong class="tabular">24/7</strong>
+        <span>Chat privado</span>
+      </div>
     </div>
-</div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="glow-orb orb-pink"></div>
+    <div class="glow-orb orb-cyan"></div>
+
+    <div class="preview-card preview-back">
+      <div class="preview-avatar avatar-cyan"></div>
+      <div class="preview-meta">
+        <div class="preview-name">Mateo, 28</div>
+        <div class="preview-city">Guadalajara</div>
+      </div>
+    </div>
+
+    <div class="preview-card preview-front">
+      <div class="preview-badge">
+        <span class="status-dot"></span>
+        En línea ahora
+      </div>
+      <div class="preview-avatar avatar-pink">
+        <span class="preview-monogram">V</span>
+      </div>
+      <div class="preview-meta">
+        <div>
+          <div class="preview-name">Valentina, 26</div>
+          <div class="preview-city">CDMX · Diseño &amp; Café</div>
+        </div>
+        <span class="preview-heart">&#9829;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="register-stage fade-up" *ngIf="registerMode">
+  <div class="register-card glass-card">
+    <app-register (cancelRegister)="cancelRegisterMode($event)"></app-register>
+  </div>
+</section>

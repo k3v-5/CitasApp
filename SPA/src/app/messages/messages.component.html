@@ -1,102 +1,128 @@
-<div class="mb-4 d-flex">
-  <div class="btn-group" name="container">
-    <button
-      class="btn btn-primary"
-      btnRadio="Unread"
-      [(ngModel)]="container"
-      (click)="onContainerChange()"
-    >
-      <i class="fa fa-envelope"></i> Unread
-    </button>
-    <button
-      class="btn btn-primary"
-      btnRadio="Inbox"
-      [(ngModel)]="container"
-      (click)="onContainerChange()"
-    >
-      <i class="fa fa-envelope-open"></i> Inbox
-    </button>
-    <button
-      class="btn btn-primary"
-      btnRadio="Outbox"
-      [(ngModel)]="container"
-      (click)="onContainerChange()"
-    >
-      <i class="fa fa-paper-plane"></i> Outbox
-    </button>
-  </div>
-</div>
-<div class="row" *ngIf="!messages || messages.length === 0">
-  <h1>No hay mensajes</h1>
-</div>
-<div class="row" *ngIf="messages && messages.length > 0">
-  <table [hidden]="loading" class="table table-hover" style="cursor: pointer">
-    <thead>
-      <tr>
-        <th style="width: 40%">Message</th>
-        <th style="width: 20%">De/Para</th>
-        <th style="width: 20%">Enviado/Recibido</th>
-        <th style="width: 20%"></th>
-      </tr>
-    </thead>
-    <tbody class="align-middle">
-      <tr
-        *ngFor="let message of messages"
-        routerLink="{{
-          container === 'Outbox'
-            ? '/members/' + message.recipientUsername
-            : '/members/' + message.senderUsername
-        }}"
-        [queryParams]="{ tab: 'Mensajes' }"
+<section class="fade-up">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">
+        <span class="status-dot cyan"></span>
+        Bandeja privada
+      </span>
+      <h1 class="page-title">Mensajes</h1>
+      <p class="page-subtitle">
+        Revisa tus conversaciones recientes y responde al instante.
+      </p>
+    </div>
+
+    <div class="segmented" aria-label="Carpeta de mensajes">
+      <button
+        type="button"
+        class="segmented-btn"
+        [class.active]="container === 'Unread'"
+        (click)="setContainer('Unread')"
       >
-        <td>{{ message.content }}</td>
-        <td>
-          <div *ngIf="container === 'Outbox'">
-            <img
-              class="img-circle rounded-circle me-2"
-              src="{{ message.recipientPhotoUrl || './assets/user.png' }}"
-              alt="recipient photo"
-            />
-            <strong>{{ message.recipientUsername | titlecase }}</strong>
-          </div>
-          <div *ngIf="container !== 'Outbox'">
-            <img
-              class="img-circle rounded-circle me-2"
-              src="{{ message.senderPhotoUrl || './assets/user.png' }}"
-              alt="recipient photo"
-            />
-            <strong>{{ message.senderUsername | titlecase }}</strong>
-          </div>
-        </td>
-        <td>{{ message.messageSent + "Z" | timeago }}</td>
-        <td>
-          <button
-            (click)="$event.stopPropagation()"
-            (click)="deleteMessage(message.id)"
-            class="btn btn-danger"
-          >
-            Borrar
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-<div
-  class="d-flex justify-content-center"
-  *ngIf="!loading && pagination && messages && messages.length > 0"
->
-  <pagination
-    [boundaryLinks]="true"
-    [totalItems]="pagination.totalItems"
-    [itemsPerPage]="pagination.itemsPerPage"
-    [maxSize]="10"
-    [(ngModel)]="pagination.currentPage"
-    (pageChanged)="pageChanged($event)"
-    previousText="&lsaquo;"
-    nextText="&rsaquo;"
-    firstText="&laquo;"
-    lastText="&raquo;"
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 7L2 7"/>
+        </svg>
+        No leídos
+      </button>
+      <button
+        type="button"
+        class="segmented-btn"
+        [class.active]="container === 'Inbox'"
+        (click)="setContainer('Inbox')"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+          <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+        </svg>
+        Recibidos
+      </button>
+      <button
+        type="button"
+        class="segmented-btn"
+        [class.active]="container === 'Outbox'"
+        (click)="setContainer('Outbox')"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+        Enviados
+      </button>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && (!messages || messages.length === 0)">
+    <div class="empty-state-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </div>
+    <h3>No hay mensajes en esta carpeta</h3>
+    <p>Cuando envíes o recibas mensajes nuevos aparecerán aquí.</p>
+  </div>
+
+  <div class="msg-list" *ngIf="!loading && messages && messages.length > 0">
+    <article
+      class="msg-item surface-card"
+      *ngFor="let message of messages"
+      [routerLink]="
+        container === 'Outbox'
+          ? '/members/' + message.recipientUsername
+          : '/members/' + message.senderUsername
+      "
+      [queryParams]="{ tab: 'Mensajes' }"
+    >
+      <div class="msg-avatar-wrap" [class.unread]="container === 'Unread'">
+        <img
+          [src]="
+            (container === 'Outbox'
+              ? message.recipientPhotoUrl
+              : message.senderPhotoUrl) || './assets/user.png'
+          "
+          alt="Foto de usuario"
+          class="msg-avatar"
+        />
+      </div>
+
+      <div class="msg-content">
+        <div class="msg-top">
+          <strong class="msg-user">
+            {{
+              (container === "Outbox"
+                ? message.recipientUsername
+                : message.senderUsername) | titlecase
+            }}
+          </strong>
+          <span class="chip chip-cyan" *ngIf="container === 'Unread'">Nuevo</span>
+          <span class="msg-time">{{ message.messageSent + "Z" | timeago }}</span>
+        </div>
+        <p class="msg-preview">{{ message.content }}</p>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-danger btn-sm btn-icon"
+        (click)="$event.stopPropagation(); deleteMessage(message.id)"
+        title="Borrar mensaje"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6M14 11v6"/>
+        </svg>
+      </button>
+    </article>
+  </div>
+
+  <div
+    class="pager-wrap"
+    *ngIf="!loading && pagination && messages && messages.length > 0"
   >
-  </pagination>
-</div>
+    <app-pagination
+      [totalItems]="pagination.totalItems"
+      [itemsPerPage]="pagination.itemsPerPage"
+      [currentPage]="pagination.currentPage"
+      (pageChanged)="pageChanged($event)"
+    ></app-pagination>
+  </div>
+</section>

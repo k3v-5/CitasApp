@@ -1,99 +1,149 @@
-<div class="row" *ngIf="member">
-  <div class="col-4">
-    <h1>Tu perfil</h1>
-  </div>
-  <div class="col-8">
-    <div class="alert alert-info pb-0" *ngIf="editForm.dirty">
-      <p>
-        <strong>IMPORTANTE: </strong>Has realizado cambios. Cualquier cambio que
-        no se salve se perderá.
-      </p>
+<section class="fade-up" *ngIf="member">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">
+        <span class="status-dot pink"></span>
+        Cuenta
+      </span>
+      <h1 class="page-title">Tu perfil</h1>
+      <p class="page-subtitle">Personaliza tu presentación y administra tus fotografías.</p>
+    </div>
+
+    <div class="alert-banner warning" *ngIf="editForm.dirty">
+      <strong>Cambios sin guardar:</strong> recuerda presionar Guardar antes de salir.
     </div>
   </div>
-  <div class="col-4">
-    <div class="card">
-      <img
-        src="{{ member.photoUrl || './assets/user.png' }}"
-        alt="{{ member.knownAs }}"
-        class="card-img-top img-thumbnail"
-      />
-      <div class="card-body">
-        <div>
-          <strong>Ubicación:</strong>
-          <p>{{ member.city }}, {{ member.country }}</p>
-        </div>
-        <div>
-          <strong>Edad:</strong>
-          <p>{{ member.age }}</p>
-        </div>
-        <div>
-          <strong>Última conexión:</strong>
-          <p>{{ member.lastActive + "Z" | timeago }}</p>
-        </div>
-        <div>
-          <strong>Usuario desde:</strong>
-          <p>{{ member.created | date : "dd MMM yyyy" }}</p>
-        </div>
+
+  <div class="edit-grid">
+    <!-- Summary Card -->
+    <aside class="profile-summary surface-card">
+      <div class="summary-photo-wrap">
+        <img
+          [src]="member.photoUrl || './assets/user.png'"
+          [alt]="member.knownAs"
+          class="summary-photo"
+        />
       </div>
-      <div class="card-footer">
+
+      <div class="summary-body">
+        <div class="summary-head">
+          <h2>{{ member.knownAs }}</h2>
+          <span class="chip chip-cyan tabular">{{ member.age }}</span>
+        </div>
+
+        <div class="meta-list">
+          <div class="meta-row">
+            <span class="meta-label">Ubicación</span>
+            <span class="meta-val">{{ member.city }}, {{ member.country }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Última conexión</span>
+            <span class="meta-val">{{ member.lastActive + "Z" | timeago }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Usuario desde</span>
+            <span class="meta-val">{{ member.created | date : "dd MMM yyyy" }}</span>
+          </div>
+        </div>
+
         <button
           type="submit"
           form="editForm"
           [disabled]="!editForm.dirty"
-          class="btn btn-success col-12"
+          class="btn btn-neon btn-block"
         >
-          Guardar
+          Guardar cambios
         </button>
+      </div>
+    </aside>
+
+    <!-- Tabs Card -->
+    <div class="surface-card edit-main">
+      <nav class="neon-tabs">
+        <button
+          type="button"
+          class="neon-tab"
+          [class.active]="activeTab === 'perfil'"
+          (click)="activeTab = 'perfil'"
+        >
+          Acerca de {{ member.knownAs }}
+        </button>
+        <button
+          type="button"
+          class="neon-tab"
+          [class.active]="activeTab === 'fotos'"
+          (click)="activeTab = 'fotos'"
+        >
+          Editar fotos
+        </button>
+      </nav>
+
+      <div class="neon-tab-body" [hidden]="activeTab !== 'perfil'">
+        <form #editForm="ngForm" id="editForm" (ngSubmit)="updateMember()">
+          <div class="field">
+            <label class="field-label" for="intro">Descripción</label>
+            <textarea
+              id="intro"
+              class="textarea"
+              [(ngModel)]="member.introduction"
+              name="introduction"
+              rows="4"
+              placeholder="Cuéntale a los demás sobre ti..."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="looking">Buscando</label>
+            <textarea
+              id="looking"
+              class="textarea"
+              [(ngModel)]="member.lookingFor"
+              name="lookingFor"
+              rows="4"
+              placeholder="¿Qué tipo de conexión buscas?"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="interests">Intereses</label>
+            <textarea
+              id="interests"
+              class="textarea"
+              [(ngModel)]="member.interests"
+              name="interests"
+              rows="3"
+              placeholder="Música, café, fotografía, videojuegos..."
+            ></textarea>
+          </div>
+
+          <div class="loc-grid">
+            <div class="field">
+              <label class="field-label" for="city">Ciudad</label>
+              <input
+                id="city"
+                type="text"
+                [(ngModel)]="member.city"
+                name="city"
+                class="input"
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="country">País</label>
+              <input
+                id="country"
+                type="text"
+                [(ngModel)]="member.country"
+                name="country"
+                class="input"
+              />
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="neon-tab-body" *ngIf="activeTab === 'fotos'">
+        <app-photo-editor [member]="member"></app-photo-editor>
       </div>
     </div>
   </div>
-  <div class="col-8">
-    <tabset class="member-tabset">
-      <tab heading="Acerca de {{ member.knownAs }}">
-        <form #editForm="ngForm" id="editForm" (ngSubmit)="updateMember()">
-          <h4 class="mt-2">Descripción</h4>
-          <textarea
-            class="form-control"
-            [(ngModel)]="member.introduction"
-            name="introduction"
-            rows="6"
-          ></textarea>
-          <h4 class="mt-2">Buscando</h4>
-          <textarea
-            class="form-control"
-            [(ngModel)]="member.lookingFor"
-            name="lookingFor"
-            rows="6"
-          ></textarea>
-          <h4 class="mt-2">Intereses</h4>
-          <textarea
-            class="form-control"
-            [(ngModel)]="member.interests"
-            name="interests"
-            rows="6"
-          ></textarea>
-          <h4 class="mt-2">Detalles de ubicación:</h4>
-          <div class="d-flex flex-row align-items-center">
-            <label for="city">City: </label>
-            <input
-              type="text"
-              [(ngModel)]="member.city"
-              name="city"
-              class="form-control mx-2"
-            />
-            <label for="country">Country: </label>
-            <input
-              type="text"
-              [(ngModel)]="member.country"
-              name="country"
-              class="form-control mx-2"
-            />
-          </div>
-        </form>
-      </tab>
-      <tab heading="Editar fotos">
-        <app-photo-editor [member]="member"></app-photo-editor>
-      </tab>
-    </tabset>
-  </div>
-</div>
+</section>

@@ -1,15 +1,31 @@
-<ng-container>
-    <button class="btn btn-outline-primary me-3" (click)="get400ValidationError()">Test 400 Validation Error</button>
-    <button class="btn btn-outline-primary me-3" (click)="get400Error()">Test 400</button>
-    <button class="btn btn-outline-primary me-3" (click)="get401Error()">Test 401</button>
-    <button class="btn btn-outline-primary me-3" (click)="get404Error()">Test 404</button>
-    <button class="btn btn-outline-primary me-3" (click)="get500Error()">Test 500</button>
+<section class="surface-card fade-up" style="padding: 28px; max-width: 760px; margin: 24px auto; display: flex; flex-direction: column; gap: 18px;">
+  <div>
+    <span class="page-eyebrow">Diagnóstico</span>
+    <h1 class="page-title" style="font-size: 24px;">Pruebas de errores HTTP</h1>
+    <p class="page-subtitle">Ejecuta cada endpoint de prueba para verificar interceptores y notificaciones néon.</p>
+  </div>
 
-    <div class="row mt-5" *ngIf="ValidationErrors.length> 0">
-        <ul class="text-danger">
-            <li *ngFor="let error of ValidationErrors">
-                {{error}}
-            </li>
-        </ul>
-    </div>
-</ng-container>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <button type="button" class="btn btn-cyan btn-sm" (click)="get400ValidationError()">
+      Test 400 Validación
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="get400Error()">
+      Test 400
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="get401Error()">
+      Test 401
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="get404Error()">
+      Test 404
+    </button>
+    <button type="button" class="btn btn-danger btn-sm" (click)="get500Error()">
+      Test 500
+    </button>
+  </div>
+
+  <div class="alert-banner danger" *ngIf="ValidationErrors.length > 0">
+    <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;">
+      <li *ngFor="let error of ValidationErrors">{{ error }}</li>
+    </ul>
+  </div>
+</section>

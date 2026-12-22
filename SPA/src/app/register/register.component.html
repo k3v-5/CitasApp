@@ -1,82 +1,86 @@
 <form
   [formGroup]="registerForm"
   (ngSubmit)="registerForm.valid && register()"
-  autocomplete="false"
+  autocomplete="off"
+  class="reg-form"
 >
-  <h2 class="text-center text-primary">Regístrate</h2>
-  <hr />
-
-  <div class="mb-3">
-    <label style="margin-right: 10px">Me identifico como:</label>
-    <label class="form-check-label">
-      <input
-        type="radio"
-        class="form-check-input ms-2"
-        value="female"
-        formControlName="gender"
-      />Female
-    </label>
-    <label class="form-check-label">
-      <input
-        type="radio"
-        class="form-check-input ms-3"
-        value="male"
-        formControlName="gender"
-      />Male
-    </label>
+  <div class="reg-header">
+    <span class="page-eyebrow">Nuevo perfil</span>
+    <h2>Regístrate en <span class="text-gradient">CitasApp</span></h2>
+    <p>Completa tus datos para comenzar a conectar.</p>
   </div>
 
-  <app-text-input
-    [formControl]="$any(registerForm.controls['username'])"
-    [label]="'Username'"
-  ></app-text-input>
-  <app-text-input
-    [formControl]="$any(registerForm.controls['knownAs'])"
-    [label]="'Known as'"
-  ></app-text-input>
+  <div class="field">
+    <span class="field-label">Me identifico como</span>
+    <div class="gender-pills">
+      <label class="gender-pill" [class.selected]="registerForm.controls['gender'].value === 'female'">
+        <input type="radio" value="female" formControlName="gender" />
+        <span>Mujer</span>
+      </label>
+      <label class="gender-pill" [class.selected]="registerForm.controls['gender'].value === 'male'">
+        <input type="radio" value="male" formControlName="gender" />
+        <span>Hombre</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="reg-grid">
+    <app-text-input
+      [formControl]="$any(registerForm.controls['username'])"
+      [label]="'Usuario'"
+    ></app-text-input>
+    <app-text-input
+      [formControl]="$any(registerForm.controls['knownAs'])"
+      [label]="'Nombre visible'"
+    ></app-text-input>
+  </div>
+
   <app-date-picker
     [formControl]="$any(registerForm.controls['dateOfBirth'])"
-    [label]="'Date of birth'"
+    [label]="'Fecha de nacimiento'"
     [maxDate]="maxDate"
   ></app-date-picker>
-  <app-text-input
-    [formControl]="$any(registerForm.controls['city'])"
-    [label]="'City'"
-  ></app-text-input>
-  <app-text-input
-    [formControl]="$any(registerForm.controls['country'])"
-    [label]="'Country'"
-  ></app-text-input>
-  <app-text-input
-    [formControl]="$any(registerForm.controls['password'])"
-    [label]="'Password'"
-    [type]="'password'"
-  ></app-text-input>
-  <app-text-input
-    [formControl]="$any(registerForm.controls['confirmPassword'])"
-    [label]="'Confirm password'"
-    [type]="'password'"
-  ></app-text-input>
 
-  <div class="row" *ngIf="validationErrors && validationErrors.length > 0">
-    <ul class="text-danger">
+  <div class="reg-grid">
+    <app-text-input
+      [formControl]="$any(registerForm.controls['city'])"
+      [label]="'Ciudad'"
+    ></app-text-input>
+    <app-text-input
+      [formControl]="$any(registerForm.controls['country'])"
+      [label]="'País'"
+    ></app-text-input>
+  </div>
+
+  <div class="reg-grid">
+    <app-text-input
+      [formControl]="$any(registerForm.controls['password'])"
+      [label]="'Contraseña'"
+      [type]="'password'"
+    ></app-text-input>
+    <app-text-input
+      [formControl]="$any(registerForm.controls['confirmPassword'])"
+      [label]="'Confirmar contraseña'"
+      [type]="'password'"
+    ></app-text-input>
+  </div>
+
+  <div class="alert-banner danger" *ngIf="validationErrors && validationErrors.length > 0">
+    <ul class="err-list">
       <li *ngFor="let error of validationErrors">{{ error }}</li>
     </ul>
   </div>
 
-  <div class="text-center">
+  <div class="reg-actions">
     <button
       [disabled]="!registerForm.valid"
-      class="btn btn-success me-2"
+      class="btn btn-neon"
       type="submit"
     >
-      Registrarme
+      Crear cuenta
     </button>
-    <button class="btn btn-default" type="button" (click)="cancel()">
+    <button class="btn btn-ghost" type="button" (click)="cancel()">
       Cancelar
     </button>
   </div>
 </form>
-
-<!-- <p>Form value: {{registerForm.value | json}}</p>
-<p>Form status: {{registerForm.status | json}}</p> -->

@@ -1,0 +1,49 @@
+<nav class="pager" aria-label="Paginación" *ngIf="totalPages > 1">
+  <button
+    type="button"
+    class="pager-btn"
+    [disabled]="currentPage <= 1"
+    (click)="goTo(1)"
+    title="Primera página"
+  >
+    &laquo;
+  </button>
+  <button
+    type="button"
+    class="pager-btn"
+    [disabled]="currentPage <= 1"
+    (click)="goTo(currentPage - 1)"
+    title="Anterior"
+  >
+    &lsaquo;
+  </button>
+
+  <button
+    type="button"
+    class="pager-btn tabular"
+    *ngFor="let p of pages"
+    [class.active]="p === currentPage"
+    (click)="goTo(p)"
+  >
+    {{ p }}
+  </button>
+
+  <button
+    type="button"
+    class="pager-btn"
+    [disabled]="currentPage >= totalPages"
+    (click)="goTo(currentPage + 1)"
+    title="Siguiente"
+  >
+    &rsaquo;
+  </button>
+  <button
+    type="button"
+    class="pager-btn"
+    [disabled]="currentPage >= totalPages"
+    (click)="goTo(totalPages)"
+    title="Última página"
+  >
+    &raquo;
+  </button>
+</nav>

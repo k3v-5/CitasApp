@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { Member } from "../_models/member";
 import { MembersService } from "../_services/members.service";
 import { Pagination } from "../_models/pagination";
+
 @Component({
   selector: "app-lists",
   templateUrl: "./lists.component.html",
@@ -20,7 +21,9 @@ export class ListsComponent implements OnInit {
     this.loadLikes();
   }
 
-  onPredicateChange() {
+  setPredicate(predicate: string) {
+    if (this.predicate === predicate) return;
+    this.predicate = predicate;
     this.pageNumber = 1;
     this.loadLikes();
   }
@@ -35,7 +38,8 @@ export class ListsComponent implements OnInit {
         },
       });
   }
-  pageChanged(event: any) {
+
+  pageChanged(event: { page: number }) {
     if (this.pageNumber !== event.page) {
       this.pageNumber = event.page;
       this.loadLikes();

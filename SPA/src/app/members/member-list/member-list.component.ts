@@ -1,10 +1,7 @@
-import { Component } from "@angular/core";
-import { take } from "rxjs";
+import { Component, OnInit } from "@angular/core";
 import { Member } from "src/app/_models/member";
 import { Pagination } from "src/app/_models/pagination";
-import { User } from "src/app/_models/user";
 import { UserParams } from "src/app/_models/UserParams";
-import { AccountService } from "src/app/_services/account.service";
 import { MembersService } from "src/app/_services/members.service";
 
 @Component({
@@ -12,7 +9,7 @@ import { MembersService } from "src/app/_services/members.service";
   templateUrl: "./member-list.component.html",
   styleUrls: ["./member-list.component.css"],
 })
-export class MemberListComponent {
+export class MemberListComponent implements OnInit {
   members: Member[] = [];
   pagination: Pagination | undefined;
   userParams: UserParams | undefined;
@@ -39,6 +36,12 @@ export class MemberListComponent {
     this.loadMembers();
   }
 
+  setOrderBy(orderBy: string) {
+    if (!this.userParams) return;
+    this.userParams.orderBy = orderBy;
+    this.applyFilters();
+  }
+
   loadMembers() {
     if (this.userParams) {
       this.membersService.setUserParams(this.userParams);
@@ -52,13 +55,14 @@ export class MemberListComponent {
       });
     }
   }
+
   resetFilters() {
     this.userParams = this.membersService.resetUserParams();
     this.loadMembers();
   }
 
-  pageChanged(event: any) {
-    if (this.userParams && this.userParams?.pageNumber !== event.page) {
+  pageChanged(event: { page: number }) {
+    if (this.userParams && this.userParams.pageNumber !== event.page) {
       this.userParams.pageNumber = event.page;
       this.membersService.setUserParams(this.userParams);
       this.loadMembers();

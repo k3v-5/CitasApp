@@ -1,62 +1,112 @@
-<div class="row">
-  <div class="col-4">
-    <div class="card text-white bg-dark mb-3">
-      <img
-        src="{{ member.photoUrl || './assets/user.png' }}"
-        alt="{{ member.knownAs }}"
-        class="card-img-top img-thumbnail"
-      />
-      <div class="card-body">
-        <div>
-          <strong>Ubicación:</strong>
-          <p>{{ member.city }}, {{ member.country }}</p>
-        </div>
-        <div>
-          <strong>Edad:</strong>
-          <p>{{ member.age }}</p>
-        </div>
-        <div>
-          <strong>Última conexión:</strong>
-          <p>{{ member.lastActive + "Z" | timeago }}</p>
-        </div>
-        <div>
-          <strong>Usuario desde:</strong>
-          <p>{{ member.created | date : "dd MMM yyyy" }}</p>
-        </div>
+<section class="fade-up" *ngIf="member?.userName">
+  <div class="detail-back">
+    <a routerLink="/members" class="btn btn-ghost btn-sm">&larr; Volver a parejas</a>
+  </div>
+
+  <div class="detail-grid">
+    <!-- Profile Sidebar Card -->
+    <aside class="profile-card surface-card">
+      <div class="profile-photo-wrap">
+        <img
+          [src]="member.photoUrl || './assets/user.png'"
+          [alt]="member.knownAs"
+          class="profile-photo"
+        />
+        <span class="photo-chip chip chip-cyan tabular">
+          {{ member.photos.length }} {{ member.photos.length === 1 ? "foto" : "fotos" }}
+        </span>
       </div>
-      <div class="card-footer">
-        <div class="btn-group d-flex">
-          <button (click)="addLike(member)" class="btn btn-primary">Me gusta</button>
-          <button (click)="selectTab('Mensajes')" class="btn btn-success">
-            Mensajes
+
+      <div class="profile-info">
+        <div class="profile-heading">
+          <h1>{{ member.knownAs }}</h1>
+          <span class="age-badge tabular">{{ member.age }}</span>
+        </div>
+
+        <div class="meta-list">
+          <div class="meta-row">
+            <span class="meta-label">Ubicación</span>
+            <span class="meta-val">{{ member.city }}, {{ member.country }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Última conexión</span>
+            <span class="meta-val">{{ member.lastActive + "Z" | timeago }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Miembro desde</span>
+            <span class="meta-val">{{ member.created | date : "dd MMM yyyy" }}</span>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button type="button" (click)="addLike(member)" class="btn btn-neon">
+            &#9829; Me gusta
+          </button>
+          <button type="button" (click)="selectTab('Mensajes')" class="btn btn-cyan">
+            Mensaje
           </button>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="col-8">
-    <tabset class="member-tabset" #memberTabs>
-      <tab
-        heading="Acerca de {{ member.knownAs }}"
-        (selectTab)="onTabActivated($event)"
-      >
-        <h4>Descripción</h4>
-        <p>{{ member.introduction }}</p>
-        <h4>Buscando</h4>
-        <p>{{ member.lookingFor }}</p>
-      </tab>
-      <tab heading="Intereses" (selectTab)="onTabActivated($event)">
-        <h4>Intereses</h4>
-        <p>{{ member.interests }}</p>
-      </tab>
-      <tab
-        heading="Fotografías"
-        #photoTab="tab"
-        (selectTab)="onTabActivated($event)"
-      >
-        <h4>Fotografias</h4>
+    </aside>
+
+    <!-- Main Tab Panel -->
+    <div class="surface-card detail-main">
+      <nav class="neon-tabs" aria-label="Secciones del perfil">
+        <button
+          type="button"
+          class="neon-tab"
+          [class.active]="activeTab === 'Acerca'"
+          (click)="selectTab('Acerca')"
+        >
+          Acerca de {{ member.knownAs }}
+        </button>
+        <button
+          type="button"
+          class="neon-tab"
+          [class.active]="activeTab === 'Intereses'"
+          (click)="selectTab('Intereses')"
+        >
+          Intereses
+        </button>
+        <button
+          type="button"
+          class="neon-tab"
+          [class.active]="activeTab === 'Fotografías'"
+          (click)="selectTab('Fotografías')"
+        >
+          Fotografías
+        </button>
+        <button
+          type="button"
+          class="neon-tab"
+          [class.active]="activeTab === 'Mensajes'"
+          (click)="selectTab('Mensajes')"
+        >
+          Mensajes
+        </button>
+      </nav>
+
+      <div class="neon-tab-body" *ngIf="activeTab === 'Acerca'">
+        <div class="bio-block">
+          <h3>Descripción</h3>
+          <p>{{ member.introduction || "Aún no ha escrito una descripción." }}</p>
+        </div>
+        <div class="bio-block">
+          <h3>Buscando</h3>
+          <p>{{ member.lookingFor || "No especificado." }}</p>
+        </div>
+      </div>
+
+      <div class="neon-tab-body" *ngIf="activeTab === 'Intereses'">
+        <div class="bio-block">
+          <h3>Intereses</h3>
+          <p>{{ member.interests || "Aún no agrega intereses." }}</p>
+        </div>
+      </div>
+
+      <div class="neon-tab-body" *ngIf="activeTab === 'Fotografías'">
         <gallery
-          *ngIf="photoTab.active"
+          *ngIf="images.length > 0"
           class="gallery"
           thumbPosition="left"
           [items]="images"
@@ -66,13 +116,18 @@
           [slidingDuration]="300"
           [imageSize]="'cover'"
         ></gallery>
-      </tab>
-      <tab heading="Mensajes" (selectTab)="onTabActivated($event)">
+        <div class="empty-state" *ngIf="images.length === 0">
+          <h3>Sin fotografías</h3>
+          <p>Este perfil todavía no ha subido fotos a su galería.</p>
+        </div>
+      </div>
+
+      <div class="neon-tab-body messages-tab-body" *ngIf="activeTab === 'Mensajes'">
         <app-member-messages
           [username]="member.userName"
           [messages]="messages"
         ></app-member-messages>
-      </tab>
-    </tabset>
+      </div>
+    </div>
   </div>
-</div>
+</section>

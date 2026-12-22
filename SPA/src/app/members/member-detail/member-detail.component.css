@@ -1,15 +1,139 @@
-.img-thumbnail {
-    margin: 25px;
-    width:85%;
-    height: auto;
+.detail-back {
+  margin-bottom: 18px;
 }
 
-.card-body{
-    padding: 0 25px;
+.detail-grid {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
 }
 
-.card-footer {
-    padding: 10px 15px;
-    /* background-color:#125DE0; */
+.profile-card {
+  overflow: hidden;
+  position: sticky;
+  top: 24px;
 }
 
+.profile-photo-wrap {
+  position: relative;
+  aspect-ratio: 4 / 4.4;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-chip {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(7, 9, 20, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.profile-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.profile-heading h1 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.age-badge {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: var(--primary-soft);
+  border: 1px solid rgba(255, 46, 147, 0.35);
+  color: var(--primary-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.meta-val {
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.profile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.detail-main {
+  overflow: hidden;
+}
+
+.bio-block + .bio-block {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.bio-block h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+.bio-block p {
+  font-size: 15px;
+  color: var(--text-soft);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.messages-tab-body {
+  padding: 16px;
+}
+
+@media (max-width: 920px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    position: static;
+  }
+}

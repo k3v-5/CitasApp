@@ -1,41 +1,83 @@
-<div class="text-center mt-3">
-  <h2>Tus coincidencias - {{ pagination?.totalItems }}</h2>
-</div>
+<section class="fade-up">
+  <div class="page-header">
+    <div>
+      <span class="page-eyebrow">
+        <span class="status-dot cyan"></span>
+        Descubrir
+      </span>
+      <h1 class="page-title">Tus coincidencias</h1>
+      <p class="page-subtitle tabular" *ngIf="pagination">
+        {{ pagination.totalItems }} perfiles encontrados según tus filtros
+      </p>
+    </div>
 
-<div class="container mt-3" *ngIf="userParams">
+    <div class="segmented" *ngIf="userParams" aria-label="Ordenar por">
+      <button
+        type="button"
+        class="segmented-btn"
+        [class.active]="userParams.orderBy === 'lastActive'"
+        (click)="setOrderBy('lastActive')"
+      >
+        Actividad
+      </button>
+      <button
+        type="button"
+        class="segmented-btn"
+        [class.active]="userParams.orderBy === 'created'"
+        (click)="setOrderBy('created')"
+      >
+        Registro
+      </button>
+      <button
+        type="button"
+        class="segmented-btn"
+        [class.active]="userParams.orderBy === 'dob'"
+        (click)="setOrderBy('dob')"
+      >
+        Edad
+      </button>
+    </div>
+  </div>
+
   <form
+    *ngIf="userParams"
     #form="ngForm"
-    class="d-flex mb-3"
+    class="filter-bar surface-card"
     (ngSubmit)="applyFilters()"
     autocomplete="off"
   >
-    <div class="d-flex mx-2">
-      <label class="col-form-label">Edad desde: </label>
+    <div class="filter-group">
+      <label class="filter-label" for="minAge">Edad desde</label>
       <input
+        id="minAge"
         type="number"
-        class="form-control ms-1"
-        style="width: 70px"
+        min="18"
+        max="120"
+        class="input filter-input-num tabular"
         name="minAge"
         [(ngModel)]="userParams.minAge"
       />
     </div>
-    <div class="d-flex mx-2">
-      <label class="col-form-label">Edad hasta: </label>
+
+    <div class="filter-group">
+      <label class="filter-label" for="maxAge">Edad hasta</label>
       <input
+        id="maxAge"
         type="number"
-        class="form-control ms-1"
-        style="width: 70px"
+        min="18"
+        max="120"
+        class="input filter-input-num tabular"
         name="maxAge"
         [(ngModel)]="userParams.maxAge"
       />
     </div>
 
-    <div class="d-flex px-2">
-      <label class="col-form-label me-2">Mostrar: </label>
+    <div class="filter-group">
+      <label class="filter-label" for="genderSelect">Mostrar</label>
       <select
+        id="genderSelect"
         name="gender"
-        style="width: 130px"
-        class="form-select ms-1"
+        class="select filter-select"
         [(ngModel)]="userParams.gender"
       >
         <option *ngFor="let gender of genderList" [value]="gender.value">
@@ -44,67 +86,36 @@
       </select>
     </div>
 
-    <button class="btn btn-primary ms-1" type="submit">Filtrar</button>
-    <button (click)="resetFilters()" class="btn btn-primary ms-1" type="button">
-      Reiniciar
-    </button>
-    <div class="col">
-      <div class="btn-group float-end">
-        <button
-          type="button"
-          class="btn btn-primary"
-          name="orderBy"
-          [(ngModel)]="userParams.orderBy"
-          btnRadio="lastActive"
-          (click)="applyFilters()"
-        >
-          Actividad
-        </button>
-        <button
-          type="button"
-          class="btn btn-primary"
-          name="orderBy"
-          [(ngModel)]="userParams.orderBy"
-          btnRadio="created"
-          (click)="applyFilters()"
-        >
-          Registro
-        </button>
-        <button
-          type="button"
-          class="btn btn-primary"
-          name="orderBy"
-          [(ngModel)]="userParams.orderBy"
-          btnRadio="dob"
-          (click)="applyFilters()"
-        >
-          Edad
-        </button>
-      </div>
+    <div class="filter-actions">
+      <button class="btn btn-neon btn-sm" type="submit">Aplicar filtros</button>
+      <button class="btn btn-ghost btn-sm" type="button" (click)="resetFilters()">
+        Reiniciar
+      </button>
     </div>
   </form>
-</div>
-<div class="row">
-  <div class="col-2" *ngFor="let member of members">
-    <app-member-card [member]="member"></app-member-card>
-  </div>
-</div>
 
-<div
-  class="d-flex justify-content-center"
-  *ngIf="pagination && members.length > 0"
->
-  <pagination
-    [boundaryLinks]="true"
-    [totalItems]="pagination.totalItems"
-    [itemsPerPage]="pagination.itemsPerPage"
-    [maxSize]="10"
-    [(ngModel)]="pagination.currentPage"
-    (pageChanged)="pageChanged($event)"
-    previousText="&lsaquo;"
-    nextText="&rsaquo;"
-    firstText="&laquo;"
-    lastText="&raquo;"
-  >
-  </pagination>
-</div>
+  <div class="members-grid" *ngIf="members.length > 0">
+    <app-member-card *ngFor="let member of members" [member]="member"></app-member-card>
+  </div>
+
+  <div class="empty-state" *ngIf="members.length === 0">
+    <div class="empty-state-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m21 21-4.3-4.3"/>
+      </svg>
+    </div>
+    <h3>Sin coincidencias por ahora</h3>
+    <p>Prueba ampliando el rango de edad o reinicia los filtros para ver más perfiles.</p>
+    <button type="button" class="btn btn-cyan btn-sm" (click)="resetFilters()">Reiniciar filtros</button>
+  </div>
+
+  <div class="pager-wrap" *ngIf="pagination && members.length > 0">
+    <app-pagination
+      [totalItems]="pagination.totalItems"
+      [itemsPerPage]="pagination.itemsPerPage"
+      [currentPage]="pagination.currentPage"
+      (pageChanged)="pageChanged($event)"
+    ></app-pagination>
+  </div>
+</section>
