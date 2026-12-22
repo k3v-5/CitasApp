@@ -2,9 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { ResolveFn } from '@angular/router';
 
 import { memberDetailedResolver } from './member-detailed.resolver';
+import { Member } from '../_models/member';
 
 describe('memberDetailedResolver', () => {
-  const executeResolver: ResolveFn<boolean> = (...resolverParameters) => 
+  const executeResolver: ResolveFn<Member> = (...resolverParameters) =>
       TestBed.runInInjectionContext(() => memberDetailedResolver(...resolverParameters));
 
   beforeEach(() => {

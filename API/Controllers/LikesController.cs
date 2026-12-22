@@ -2,11 +2,13 @@ using API.DTOs;
 using API.Entities;
 using API.Extensions;
 using API.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using API.Helpers;
 
 namespace API.Controllers;
 
+[Authorize]
 public class LikesController : BaseApiController
 {
     private readonly IUserRepository _userRepository;
@@ -25,9 +27,11 @@ public class LikesController : BaseApiController
         var likedUser = await _userRepository.GetUserByUsernameAsync(username);
         var sourceUser = await _likesRepository.GetUserWithLikesAsync(sourceUserId);
 
+        if (sourceUser == null) return Unauthorized();
         if (likedUser == null) return NotFound();
 
-        if (sourceUser.UserName == username) return BadRequest("No le puedes dar Like a tu usuario");
+        if (string.Equals(sourceUser.UserName, username, StringComparison.OrdinalIgnoreCase))
+            return BadRequest("No le puedes dar Like a tu usuario");
 
         var userLike = await _likesRepository.GetUserLikeAsync(sourceUserId, likedUser.Id);
 

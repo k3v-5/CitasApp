@@ -39,13 +39,13 @@ public class MessageRepository : IMessageRepository
             .OrderByDescending(m => m.MessageSent)
             .AsQueryable();
 
-        query = mp.Container.ToLowerInvariant() switch
+        query = (mp.Container ?? "unread").Trim().ToLowerInvariant() switch
         {
-              "inbox" => query.Where(u => u.RecipientUsername == mp.Username
+            "inbox" => query.Where(u => u.RecipientUsername.ToLower() == mp.Username.ToLower()
                 && u.RecipientDeleted == false),
-            "outbox" => query.Where(u => u.SenderUsername == mp.Username
+            "outbox" => query.Where(u => u.SenderUsername.ToLower() == mp.Username.ToLower()
                 && u.SenderDeleted == false),
-            _ => query.Where(u => u.RecipientUsername == mp.Username
+            _ => query.Where(u => u.RecipientUsername.ToLower() == mp.Username.ToLower()
                 && u.RecipientDeleted == false && u.DateRead == null)
         };
 
@@ -56,20 +56,21 @@ public class MessageRepository : IMessageRepository
 
     public async Task<IEnumerable<MessageDto>> GetMessageThreadAsync(string currentUserName, string recipientUserName)
     {
- var messages = await _context.Messages
+        var current = currentUserName?.Trim().ToLower();
+        var recipient = recipientUserName?.Trim().ToLower();
+
+        var messages = await _context.Messages
             .Include(u => u.Sender).ThenInclude(p => p.Photos)
             .Include(u => u.Recipient).ThenInclude(p => p.Photos)
-            .Where(
-                m => m.RecipientUsername == currentUserName && m.RecipientDeleted == false &&
-                m.SenderUsername == recipientUserName ||
-                m.RecipientUsername == recipientUserName && m.SenderDeleted == false &&
-                m.SenderUsername == currentUserName
+            .Where(m =>
+                (m.RecipientUsername.ToLower() == current && !m.RecipientDeleted && m.SenderUsername.ToLower() == recipient) ||
+                (m.RecipientUsername.ToLower() == recipient && !m.SenderDeleted && m.SenderUsername.ToLower() == current)
             )
             .OrderBy(m => m.MessageSent)
             .ToListAsync();
 
         var unreadMessages = messages
-            .Where(m => m.DateRead == null && m.RecipientUsername == currentUserName)
+            .Where(m => m.DateRead == null && string.Equals(m.RecipientUsername, currentUserName, StringComparison.OrdinalIgnoreCase))
             .ToList();
 
         if (unreadMessages.Count > 0)

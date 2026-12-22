@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-test-error',
@@ -7,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./test-error.component.css']
 })
 export class TestErrorComponent implements OnInit{
-  baseUrl ="https://localhost:5001/api";
+  baseUrl = environment.apiUrl;
   ValidationErrors: string [] = [];
 error: any;
 
@@ -17,37 +18,37 @@ error: any;
   }
 
   get400ValidationError():void{
-    this.http.get(this.baseUrl+ "/account/register",{}).subscribe({
+    this.http.post(this.baseUrl + "account/register", {}).subscribe({
       next: response => console.log(response),
       error: error=> {
         console.log(error);
-        this.ValidationErrors = error;
+        this.ValidationErrors = Array.isArray(error) ? error : [];
       }
     })
   }
   get400Error():void{
-    this.http.get(this.baseUrl+ "/buggy/bad-request").subscribe({
+    this.http.get(this.baseUrl + "buggy/bad-request").subscribe({
       next: response => console.log(response),
       error: error=> console.log(error)
     })
   }
 
   get401Error():void{
-    this.http.get(this.baseUrl+ "/buggy/auth").subscribe({
+    this.http.get(this.baseUrl + "buggy/auth").subscribe({
       next: response => console.log(response),
       error: error=> console.log(error)
     })
   }
 
   get404Error():void{
-    this.http.get(this.baseUrl+ "/buggy/not-found").subscribe({
+    this.http.get(this.baseUrl + "buggy/not-found").subscribe({
       next: response => console.log(response),
       error: error=> console.log(error)
     })
   }
 
   get500Error():void{
-    this.http.get(this.baseUrl+ "/buggy/server-error").subscribe({
+    this.http.get(this.baseUrl + "buggy/server-error").subscribe({
       next: response => console.log(response),
       error: error=> console.log(error)
     })

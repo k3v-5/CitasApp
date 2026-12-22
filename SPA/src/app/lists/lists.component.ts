@@ -20,6 +20,11 @@ export class ListsComponent implements OnInit {
     this.loadLikes();
   }
 
+  onPredicateChange() {
+    this.pageNumber = 1;
+    this.loadLikes();
+  }
+
   loadLikes() {
     this.membersService
       .getLikes(this.predicate, this.pageNumber, this.pageSize)

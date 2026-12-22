@@ -3,14 +3,20 @@
     <img src="{{ photo.url }}" alt="photo of user" class="img-thumbnail mb-1" />
     <div class="text-center">
       <button
-        class="btn btn-sm btn-info"
+        class="btn btn-sm"
         [disabled]="photo.isMain"
         (click)="setMainPhoto(photo)"
-        [ngClass]="photo.isMain ? 'btn-outline-success' : 'btn-outline-success'"
+        [ngClass]="photo.isMain ? 'btn-success active' : 'btn-outline-success'"
       >
         Principal
       </button>
-      <button class="btn btn-sm btn-danger"><i class="fa fa-trash"></i></button>
+      <button
+        class="btn btn-sm btn-danger"
+        [disabled]="photo.isMain"
+        (click)="deletePhoto(photo.id)"
+      >
+        <i class="fa fa-trash"></i>
+      </button>
     </div>
   </div>
   <div class="row">

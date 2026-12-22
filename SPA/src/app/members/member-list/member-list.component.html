@@ -6,7 +6,7 @@
   <form
     #form="ngForm"
     class="d-flex mb-3"
-    (ngSubmit)="loadMembers()"
+    (ngSubmit)="applyFilters()"
     autocomplete="off"
   >
     <div class="d-flex mx-2">
@@ -45,7 +45,7 @@
     </div>
 
     <button class="btn btn-primary ms-1" type="submit">Filtrar</button>
-    <button (click)="resetFilters()" class="btn btn-primary ms-1" type="submit">
+    <button (click)="resetFilters()" class="btn btn-primary ms-1" type="button">
       Reiniciar
     </button>
     <div class="col">
@@ -56,7 +56,7 @@
           name="orderBy"
           [(ngModel)]="userParams.orderBy"
           btnRadio="lastActive"
-          (click)="loadMembers()"
+          (click)="applyFilters()"
         >
           Actividad
         </button>
@@ -66,7 +66,7 @@
           name="orderBy"
           [(ngModel)]="userParams.orderBy"
           btnRadio="created"
-          (click)="loadMembers()"
+          (click)="applyFilters()"
         >
           Registro
         </button>
@@ -76,7 +76,7 @@
           name="orderBy"
           [(ngModel)]="userParams.orderBy"
           btnRadio="dob"
-          (click)="loadMembers()"
+          (click)="applyFilters()"
         >
           Edad
         </button>
@@ -90,7 +90,10 @@
   </div>
 </div>
 
-<div class="d-flex justify-content-center" *ngIf="pagination">
+<div
+  class="d-flex justify-content-center"
+  *ngIf="pagination && members.length > 0"
+>
   <pagination
     [boundaryLinks]="true"
     [totalItems]="pagination.totalItems"

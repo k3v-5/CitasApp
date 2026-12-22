@@ -9,6 +9,7 @@ import { TimeagoModule } from "ngx-timeago";
 import { MemberMessagesComponent } from "../member-messages/member-messages.component";
 import { MessageService } from "src/app/_services/message.service";
 import { Message } from "src/app/_models/message";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
   selector: "app-member-detail",
@@ -33,12 +34,17 @@ export class MemberDetailComponent implements OnInit {
   constructor(
     private membersService: MembersService,
     private route: ActivatedRoute,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private toastr: ToastrService
   ) {}
 
   ngOnInit(): void {
     this.route.data.subscribe({
-      next: (data) => (this.member = data["member"]),
+      next: (data) => {
+        this.member = data["member"];
+        this.images = [];
+        this.getImages();
+      },
     });
 
     this.route.queryParams.subscribe({
@@ -46,8 +52,12 @@ export class MemberDetailComponent implements OnInit {
         params["tab"] && this.selectTab(params["tab"]);
       },
     });
+  }
 
-    this.getImages();
+  addLike(member: Member) {
+    this.membersService.addLike(member.userName).subscribe({
+      next: () => this.toastr.success("Te gusta " + member.knownAs),
+    });
   }
 
   onTabActivated(data: TabDirective) {
@@ -58,7 +68,7 @@ export class MemberDetailComponent implements OnInit {
   }
 
   loadMessages() {
-    if (this.member) {
+    if (this.member?.userName) {
       this.messageService.getMessageThread(this.member.userName).subscribe({
         next: (messages) => (this.messages = messages),
       });
@@ -66,13 +76,15 @@ export class MemberDetailComponent implements OnInit {
   }
 
   selectTab(heading: string) {
-    if (this.memberTabs) {
-      this.memberTabs.tabs.find((x) => x.heading === heading)!.active = true;
+    const tab = this.memberTabs?.tabs.find((x) => x.heading === heading);
+    if (tab) {
+      tab.active = true;
     }
   }
+
   getImages() {
-    if (!this.member) return;
-    for (const photo of this.member?.photos) {
+    if (!this.member?.photos) return;
+    for (const photo of this.member.photos) {
       this.images.push(new ImageItem({ src: photo.url, thumb: photo.url }));
     }
   }

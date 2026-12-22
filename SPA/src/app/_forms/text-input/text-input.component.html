@@ -10,7 +10,7 @@
     Debes ingresar tu {{ label }}
   </div>
   <div class="invalid-feedback" *ngIf="control.errors?.['minlength']">
-    {{ label }} debe tener minimo {{control.errors?.['minlength'].required}}
+    {{ label }} debe tener minimo {{control.errors?.['minlength'].requiredLength}} caracteres
   </div>
   <div class="invalid-feedback" *ngIf="control.errors?.['maxlength']">
     {{ label }} debe tener maximo

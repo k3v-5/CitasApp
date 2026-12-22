@@ -25,16 +25,22 @@ public async Task<PagedList<LikeDto>> GetUserLikesAsync(LikesParams lp)
     var users = _context.Users.OrderBy(u => u.UserName).AsQueryable();
         var likes = _context.Likes.AsQueryable();
 
-if (lp.Predicate.ToLowerInvariant() == "liked")        {
-             likes = likes.Where(like => like.SourceUserId == lp.UserId);
-            users = likes.Select(like => like.TargetUser);
-        }
+    var predicate = (lp.Predicate ?? "liked").Trim().ToLowerInvariant();
 
-        if (lp.Predicate.ToLowerInvariant() == "likedby")
-        {
-            likes = likes.Where(like => like.TargetUserId == lp.UserId);
-            users = likes.Select(like => like.SourceUser);
-        }
+    if (predicate == "liked")
+    {
+        likes = likes.Where(like => like.SourceUserId == lp.UserId);
+        users = likes.Select(like => like.TargetUser);
+    }
+    else if (predicate == "likedby")
+    {
+        likes = likes.Where(like => like.TargetUserId == lp.UserId);
+        users = likes.Select(like => like.SourceUser);
+    }
+    else
+    {
+        users = users.Where(_ => false);
+    }
 
         var likedUsers = users.Select(user => new LikeDto
         {

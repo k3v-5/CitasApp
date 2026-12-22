@@ -1,8 +1,8 @@
-import { HttpClient, HttpHeaders, HttpParams } from "@angular/common/http";
+import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { Member } from "../_models/member";
-import { Observable, map, of, take } from "rxjs";
+import { Observable, map, of } from "rxjs";
 import { PaginatedResult } from "../_models/pagination";
 import { UserParams } from "../_models/UserParams";
 import { AccountService } from "./account.service";
@@ -15,7 +15,7 @@ import { getPaginatedResult, getPaginationHeaders } from "./paginationHelper";
 export class MembersService {
   baseUrl = environment.apiUrl;
   members: Member[] = [];
-  memberCache = new Map();
+  memberCache = new Map<string, PaginatedResult<Member[]>>();
   user: User | undefined;
   userParams: UserParams | undefined;
 
@@ -23,11 +23,20 @@ export class MembersService {
     private http: HttpClient,
     private accountService: AccountService
   ) {
-    accountService.currentUser$.pipe(take(1)).subscribe({
+    this.accountService.currentUser$.subscribe({
       next: (user) => {
         if (user) {
-          this.userParams = new UserParams(user);
+          if (this.user?.username !== user.username) {
+            this.memberCache.clear();
+            this.members = [];
+            this.userParams = new UserParams(user);
+          }
           this.user = user;
+        } else {
+          this.user = undefined;
+          this.userParams = undefined;
+          this.memberCache.clear();
+          this.members = [];
         }
       },
     });
@@ -46,10 +55,23 @@ export class MembersService {
       this.userParams = new UserParams(this.user);
       return this.userParams;
     }
-    return;
+    return undefined;
   }
+
+  private buildCacheKey(userParams: UserParams): string {
+    return [
+      userParams.gender,
+      userParams.minAge,
+      userParams.maxAge,
+      userParams.pageNumber,
+      userParams.pageSize,
+      userParams.orderBy,
+    ].join("-");
+  }
+
   getMembers(userParams: UserParams): Observable<PaginatedResult<Member[]>> {
-    const response = this.memberCache.get(Object.values(userParams).join("-"));
+    const key = this.buildCacheKey(userParams);
+    const response = this.memberCache.get(key);
 
     if (response) return of(response);
     let params = getPaginationHeaders(
@@ -67,33 +89,56 @@ export class MembersService {
       params,
       this.http
     ).pipe(
-      map((response) => {
-        this.memberCache.set(Object.values(userParams).join("-"), response);
-        return response;
+      map((res) => {
+        this.memberCache.set(key, res);
+        return res;
       })
     );
   }
 
   getMember(username: string): Observable<Member> {
+    const normalized = username.toLowerCase();
     const member = [...this.memberCache.values()]
-      .reduce((arr, elem) => arr.concat(elem.result), [])
-      .find((member: Member) => member.userName === username);
+      .reduce((arr: Member[], elem) => arr.concat(elem.result ?? []), [])
+      .find((m: Member) => m.userName.toLowerCase() === normalized);
     if (member) return of(member);
     return this.http.get<Member>(this.baseUrl + "users/" + username);
   }
 
-  updateMember(member: Member): Observable<void> {
-    return this.http.put(this.baseUrl + "users", member).pipe(
+  updateMember(member: Partial<Member>): Observable<void> {
+    return this.http.put<void>(this.baseUrl + "users", member).pipe(
       map(() => {
-        const index = this.members.indexOf(member);
-        this.members[index] = { ...this.members[index], ...member };
+        this.memberCache.clear();
+        if (this.user) {
+          const index = this.members.findIndex(
+            (m) => m.userName.toLowerCase() === this.user?.username.toLowerCase()
+          );
+          if (index !== -1) {
+            this.members[index] = { ...this.members[index], ...member };
+          }
+        }
       })
     );
   }
 
   setMainPhoto(photoId: number): Observable<Object> {
-    return this.http.put(this.baseUrl + "users/photo/" + photoId, {});
+    return this.http.put(this.baseUrl + "users/photo/" + photoId, {}).pipe(
+      map(() => {
+        this.memberCache.clear();
+        return {};
+      })
+    );
   }
+
+  deletePhoto(photoId: number): Observable<Object> {
+    return this.http.delete(this.baseUrl + "users/photo/" + photoId).pipe(
+      map(() => {
+        this.memberCache.clear();
+        return {};
+      })
+    );
+  }
+
   addLike(username: string): Observable<Object> {
     return this.http.post(this.baseUrl + "likes/" + username, {});
   }

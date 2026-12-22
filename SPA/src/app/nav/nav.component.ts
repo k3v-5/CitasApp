@@ -22,9 +22,11 @@ export class NavComponent implements OnInit {
 
   login(): void {
     this.accountService.login(this.model).subscribe({
-      next:_=> this.router.navigateByUrl("/members"),
-      error: error => this.toastr.error(error.error)
-    })
+      next: () => {
+        this.model = {};
+        this.router.navigateByUrl('/members');
+      },
+    });
   }
 
   logout(): void {

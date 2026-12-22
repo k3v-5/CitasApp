@@ -58,6 +58,12 @@
     [type]="'password'"
   ></app-text-input>
 
+  <div class="row" *ngIf="validationErrors && validationErrors.length > 0">
+    <ul class="text-danger">
+      <li *ngFor="let error of validationErrors">{{ error }}</li>
+    </ul>
+  </div>
+
   <div class="text-center">
     <button
       [disabled]="!registerForm.valid"

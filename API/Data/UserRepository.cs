@@ -22,34 +22,48 @@ namespace API.Data
         
         public async Task<MemberDto> GetMemberAsync(string username)
         {
+            if (string.IsNullOrWhiteSpace(username)) return null;
+            var normalizedUsername = username.Trim().ToLower();
             return await _context.Users
-            .Where(x => x.UserName== username)
-            .ProjectTo<MemberDto>(_mapper.ConfigurationProvider)
-            .SingleOrDefaultAsync();
+                .Where(x => x.UserName.ToLower() == normalizedUsername)
+                .ProjectTo<MemberDto>(_mapper.ConfigurationProvider)
+                .SingleOrDefaultAsync();
         }
 
- public async Task<PagedList<MemberDto>> GetMembersAsync(UserParams userParams)
-    {        
-       var query = _context.Users.AsQueryable();
-
-        query = query.Where(u => u.UserName != userParams.CurrentUsername);
-        query = query.Where(u => u.Gender == userParams.Gender);
-
-        var minDob = DateOnly.FromDateTime(DateTime.Today.AddYears(-userParams.MaxAge - 1));
-        var maxDob = DateOnly.FromDateTime(DateTime.Today.AddYears(-userParams.MinAge));
-
-        query = query.Where(u => u.DateofBirth >= minDob && u.DateofBirth <= maxDob);
-         query = userParams.OrderBy switch
+        public async Task<PagedList<MemberDto>> GetMembersAsync(UserParams userParams)
         {
-            "created" => query.OrderByDescending(u => u.Created),
-            "dob" => query.OrderByDescending(u => u.DateofBirth),
-            _ => query.OrderByDescending(u => u.LastActive)
-        };
+            var query = _context.Users.AsQueryable();
 
-         return await PagedList<MemberDto>.CreateAsync(
-            query.AsNoTracking().ProjectTo<MemberDto>(_mapper.ConfigurationProvider),
-            userParams.PageNumber,
-            userParams.PageSize);
+            if (!string.IsNullOrWhiteSpace(userParams.CurrentUsername))
+            {
+                var current = userParams.CurrentUsername.ToLower();
+                query = query.Where(u => u.UserName.ToLower() != current);
+            }
+
+            if (!string.IsNullOrWhiteSpace(userParams.Gender))
+            {
+                var gender = userParams.Gender.Trim().ToLower();
+                query = query.Where(u => u.Gender.ToLower() == gender);
+            }
+
+            var minAge = Math.Clamp(userParams.MinAge, 18, 120);
+            var maxAge = Math.Clamp(userParams.MaxAge, minAge, 120);
+            var today = DateTime.UtcNow.Date;
+            var minDob = DateOnly.FromDateTime(today.AddYears(-maxAge - 1));
+            var maxDob = DateOnly.FromDateTime(today.AddYears(-minAge));
+
+            query = query.Where(u => u.DateofBirth >= minDob && u.DateofBirth <= maxDob);
+            query = (userParams.OrderBy ?? "lastActive").ToLowerInvariant() switch
+            {
+                "created" => query.OrderByDescending(u => u.Created),
+                "dob" => query.OrderByDescending(u => u.DateofBirth),
+                _ => query.OrderByDescending(u => u.LastActive)
+            };
+
+            return await PagedList<MemberDto>.CreateAsync(
+                query.AsNoTracking().ProjectTo<MemberDto>(_mapper.ConfigurationProvider),
+                Math.Max(1, userParams.PageNumber),
+                Math.Max(1, userParams.PageSize));
         }
 
         public async Task<AppUser> GetUserByIdAsync(int id)
@@ -59,9 +73,11 @@ namespace API.Data
 
         public async Task<AppUser> GetUserByUsernameAsync(string username)
         {
+            if (string.IsNullOrWhiteSpace(username)) return null;
+            var normalizedUsername = username.Trim().ToLower();
             return await _context.Users
-             .Include(p => p.Photos)
-            .SingleOrDefaultAsync(u => u.UserName == username);
+                .Include(p => p.Photos)
+                .SingleOrDefaultAsync(u => u.UserName.ToLower() == normalizedUsername);
         }
 
         public async Task<IEnumerable<AppUser>> GetUsersAsync()
