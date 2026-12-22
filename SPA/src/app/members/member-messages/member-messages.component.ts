@@ -23,9 +23,9 @@ export class MemberMessagesComponent implements OnInit {
   ngOnInit(): void {}
 
   sendMessage(): void {
-    if (!this.username) return;
+    if (!this.username || !this.messageContent?.trim()) return;
     this.messageService
-      .sendMessage(this.username, this.messageContent)
+      .sendMessage(this.username, this.messageContent.trim())
       .subscribe({
         next: (message) => {
           this.messages.push(message);

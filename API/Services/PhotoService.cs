@@ -24,7 +24,7 @@ public class PhotoService : IPhotoService
     public async Task<ImageUploadResult> AddPhotoAsync(IFormFile file)
     {
         var uploadResult = new ImageUploadResult();
-        if (file.Length > 0)
+        if (file != null && file.Length > 0)
         {
             using var stream = file.OpenReadStream();
             var uploadParams = new ImageUploadParams

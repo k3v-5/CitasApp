@@ -1,18 +1,16 @@
-<h4>Internal server error -al refrescar la pagina se perderá la información</h4>
-<<ng-container *ngIf="error">
-    <h1>
-        <h5 class="text-danger">Error:{{error.message}}</h5>
-        <p class="" font-weight-bold>Error Backend</p>
-        <P>Siguientes pasos</P>
-        <ol>
-            <li>Abrir las herramientas de desarrollo del navegador</li>
-            <li>Validar la solicitud erronea en la pestaña de Red</li>
-            <li>Revisar al URL de la solicitud, ¿Es lo que solicitas?</li>
-            <li>Reproducir el problema en Postnam -si se obtiene el mismo error, Angular no es el culpable.</li>
-        </ol>
-        <p style="font-weight: bold;">A continuacion puedes encontrar la pila de llamadas del error</p>
-        <code class="mt-5" style="background-color: whitesmoke;">
-            {{error.details}}
-        </code> 
-    </h1>
+<h4>Internal server error - al refrescar la página se perderá la información</h4>
+<ng-container *ngIf="error">
+    <h5 class="text-danger">Error: {{error.message}}</h5>
+    <p class="fw-bold">Error Backend</p>
+    <p>Siguientes pasos:</p>
+    <ol>
+        <li>Abrir las herramientas de desarrollo del navegador</li>
+        <li>Validar la solicitud errónea en la pestaña de Red</li>
+        <li>Revisar la URL de la solicitud, ¿es lo que solicitas?</li>
+        <li>Reproducir el problema en Postman; si se obtiene el mismo error, Angular no es el culpable.</li>
+    </ol>
+    <p class="fw-bold">A continuación puedes encontrar la pila de llamadas del error:</p>
+    <code class="d-block mt-3 p-2" style="background-color: whitesmoke;">
+        {{error.details}}
+    </code>
 </ng-container>

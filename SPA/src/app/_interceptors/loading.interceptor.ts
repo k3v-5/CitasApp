@@ -5,7 +5,7 @@ import {
   HttpEvent,
   HttpInterceptor,
 } from "@angular/common/http";
-import { Observable, delay, finalize } from "rxjs";
+import { Observable, finalize } from "rxjs";
 import { SpinnerService } from "../_services/spinner.service";
 
 @Injectable()
@@ -19,7 +19,6 @@ export class LoadingInterceptor implements HttpInterceptor {
     this.spinnerService.spin();
 
     return next.handle(request).pipe(
-      delay(500),
       finalize(() => {
         this.spinnerService.idle();
       })

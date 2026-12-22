@@ -31,6 +31,7 @@ public class UsersController : BaseApiController
 public async Task<ActionResult<PagedList<MemberDto>>> GetUsers([FromQuery] UserParams userParams)    {
         var currentUser = await _userRepository
             .GetUserByUsernameAsync(User.GetUsername());
+        if (currentUser == null) return Unauthorized();
         userParams.CurrentUsername = currentUser.UserName;
 
         if (string.IsNullOrEmpty(userParams.Gender))
@@ -48,7 +49,9 @@ var users = await _userRepository.GetMembersAsync(userParams);
  [HttpGet("{username}")]
     public async Task<ActionResult<MemberDto>> GetUser(string username)
     {
-        return await _userRepository.GetMemberAsync(username);
+        var member = await _userRepository.GetMemberAsync(username);
+        if (member == null) return NotFound();
+        return Ok(member);
     }
 
     [HttpPut]
@@ -72,9 +75,13 @@ var users = await _userRepository.GetMembersAsync(userParams);
 
         if (user == null) return NotFound();
 
+        if (file == null || file.Length == 0)
+            return BadRequest("Debes seleccionar una imagen válida");
+
         var result = await _photoService.AddPhotoAsync(file);
 
         if (result.Error != null) return BadRequest(result.Error.Message);
+        if (result.SecureUrl == null) return BadRequest("No se pudo obtener la URL de la imagen");
 
         var photo = new Photo
         {
@@ -120,6 +127,7 @@ var users = await _userRepository.GetMembersAsync(userParams);
     public async Task<ActionResult> DeletePhoto(int photoId)
     {
         var user = await _userRepository.GetUserByUsernameAsync(User.GetUsername());
+        if (user == null) return NotFound();
         var photo = user.Photos.FirstOrDefault(p => p.Id == photoId);
 
         if (photo == null) return NotFound();

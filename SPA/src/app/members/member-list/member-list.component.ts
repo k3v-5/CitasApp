@@ -26,6 +26,16 @@ export class MemberListComponent {
   }
 
   ngOnInit(): void {
+    if (!this.userParams) {
+      this.userParams = this.membersService.getUserParams();
+    }
+    this.loadMembers();
+  }
+
+  applyFilters() {
+    if (this.userParams) {
+      this.userParams.pageNumber = 1;
+    }
     this.loadMembers();
   }
 

@@ -11,7 +11,7 @@ import { MessageService } from "../_services/message.service";
 export class MessagesComponent implements OnInit {
   messages?: Message[];
   pagination?: Pagination;
-  container = "unread";
+  container = "Unread";
   pageNumber = 1;
   pageSize = 5;
   loading = false;
@@ -19,6 +19,11 @@ export class MessagesComponent implements OnInit {
   constructor(private messageService: MessageService) {}
 
   ngOnInit(): void {
+    this.loadMessages();
+  }
+
+  onContainerChange() {
+    this.pageNumber = 1;
     this.loadMessages();
   }
 
@@ -32,16 +37,21 @@ export class MessagesComponent implements OnInit {
           this.pagination = response.pagination;
           this.loading = false;
         },
+        error: () => {
+          this.loading = false;
+        },
       });
   }
 
   deleteMessage(id: number) {
     this.messageService.deleteMessage(id).subscribe({
-      next: () =>
-        this.messages?.splice(
-          this.messages.findIndex((m) => m.id === id),
-          1
-        ),
+      next: () => {
+        if (!this.messages) return;
+        const index = this.messages.findIndex((m) => m.id === id);
+        if (index !== -1) {
+          this.messages.splice(index, 1);
+        }
+      },
     });
   }
   pageChanged(event: any) {

@@ -4,10 +4,12 @@ using API.Extensions;
 using API.Helpers;
 using API.Interfaces;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
 
+[Authorize]
 public class MessagesController : BaseApiController
 {
     private readonly IUserRepository _userRepository;
@@ -26,7 +28,12 @@ public class MessagesController : BaseApiController
     {
         var username = User.GetUsername();
 
-        if (username == cm.RecipientUsername.ToLowerInvariant())
+        if (string.IsNullOrWhiteSpace(cm?.RecipientUsername) || string.IsNullOrWhiteSpace(cm.Content))
+        {
+            return BadRequest("Destinatario y contenido son requeridos");
+        }
+
+        if (string.Equals(username, cm.RecipientUsername, StringComparison.OrdinalIgnoreCase))
         {
             return BadRequest("No te puedes enviar mensajes a ti mismo");
         }
@@ -34,6 +41,7 @@ public class MessagesController : BaseApiController
         var sender = await _userRepository.GetUserByUsernameAsync(username);
         var recipient = await _userRepository.GetUserByUsernameAsync(cm.RecipientUsername);
 
+        if (sender == null) return Unauthorized();
         if (recipient == null) return NotFound();
 
         var message = new Message
@@ -85,11 +93,16 @@ public class MessagesController : BaseApiController
         var username = User.GetUsername();
         var message = await _messageRepository.GetMessageAsync(id);
 
-        if (message.SenderUsername != username && message.RecipientUsername != username)
+        if (message == null) return NotFound();
+
+        if (!string.Equals(message.SenderUsername, username, StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(message.RecipientUsername, username, StringComparison.OrdinalIgnoreCase))
             return Unauthorized();
 
-        if (message.SenderUsername == username) message.SenderDeleted = true;
-        if (message.RecipientUsername == username) message.RecipientDeleted = true;
+        if (string.Equals(message.SenderUsername, username, StringComparison.OrdinalIgnoreCase))
+            message.SenderDeleted = true;
+        if (string.Equals(message.RecipientUsername, username, StringComparison.OrdinalIgnoreCase))
+            message.RecipientDeleted = true;
 
         if (message.SenderDeleted && message.RecipientDeleted)
         {

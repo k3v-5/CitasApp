@@ -18,7 +18,11 @@ export class AppComponent implements OnInit {
   setCurrentUser(): void {
     const userString = localStorage.getItem("user");
     if (!userString) return;
-    const user: User = JSON.parse(userString);
-    this.accountService.setCurrentUser(user);
+    try {
+      const user: User = JSON.parse(userString);
+      this.accountService.setCurrentUser(user);
+    } catch {
+      localStorage.removeItem("user");
+    }
   }
 }

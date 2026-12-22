@@ -18,13 +18,13 @@ import { TimeagoModule } from "ngx-timeago";
     TabsModule.forRoot(),
     ToastrModule.forRoot({
       timeOut: 10000,
-      positionClass: "toast-bnottom-right",
+      positionClass: "toast-bottom-right",
       preventDuplicates: false,
       progressBar: true,
     }),
 
     NgxSpinnerModule.forRoot({
-      type: "square-jelly-box.css",
+      type: "square-jelly-box",
     }),
     FileUploadModule,
     BsDatepickerModule.forRoot(),
@@ -40,6 +40,7 @@ import { TimeagoModule } from "ngx-timeago";
     FileUploadModule,
     BsDatepickerModule,
     PaginationModule,
+    ButtonsModule,
     TimeagoModule,
   ],
 })

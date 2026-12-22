@@ -4,7 +4,7 @@
       class="btn btn-primary"
       btnRadio="Unread"
       [(ngModel)]="container"
-      (click)="loadMessages()"
+      (click)="onContainerChange()"
     >
       <i class="fa fa-envelope"></i> Unread
     </button>
@@ -12,7 +12,7 @@
       class="btn btn-primary"
       btnRadio="Inbox"
       [(ngModel)]="container"
-      (click)="loadMessages()"
+      (click)="onContainerChange()"
     >
       <i class="fa fa-envelope-open"></i> Inbox
     </button>
@@ -20,7 +20,7 @@
       class="btn btn-primary"
       btnRadio="Outbox"
       [(ngModel)]="container"
-      (click)="loadMessages()"
+      (click)="onContainerChange()"
     >
       <i class="fa fa-paper-plane"></i> Outbox
     </button>
@@ -33,17 +33,17 @@
   <table [hidden]="loading" class="table table-hover" style="cursor: pointer">
     <thead>
       <tr>
-        <th stryle="width: 40%">Message</th>
-        <th stryle="width: 20%">De/Para</th>
-        <th stryle="width: 20%">Enviado/Recibido</th>
-        <th stryle="width: 20%"></th>
+        <th style="width: 40%">Message</th>
+        <th style="width: 20%">De/Para</th>
+        <th style="width: 20%">Enviado/Recibido</th>
+        <th style="width: 20%"></th>
       </tr>
     </thead>
     <tbody class="align-middle">
       <tr
         *ngFor="let message of messages"
         routerLink="{{
-          container === 'outbox'
+          container === 'Outbox'
             ? '/members/' + message.recipientUsername
             : '/members/' + message.senderUsername
         }}"

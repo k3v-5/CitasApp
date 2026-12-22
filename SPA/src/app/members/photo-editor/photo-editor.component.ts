@@ -52,6 +52,18 @@ export class PhotoEditorComponent implements OnInit {
       },
     });
   }
+  deletePhoto(photoId: number) {
+    this.membersService.deletePhoto(photoId).subscribe({
+      next: () => {
+        if (this.member) {
+          this.member.photos = this.member.photos.filter(
+            (p) => p.id !== photoId
+          );
+        }
+      },
+    });
+  }
+
   initializeUploader() {
     this.uploader = new FileUploader({
       url: this.baseUrl + "users/photo",

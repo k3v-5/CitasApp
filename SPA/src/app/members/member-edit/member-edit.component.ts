@@ -48,7 +48,7 @@ export class MemberEditComponent {
 
   updateMember() {
     this.membersService.updateMember(this.editForm?.value).subscribe({
-      next: (_) => {
+      next: () => {
         this.toastr.success("Se ha actualizado tu perfil");
         this.editForm?.reset(this.member);
       },
