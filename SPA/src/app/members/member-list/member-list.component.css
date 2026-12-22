@@ -16,7 +16,7 @@
 .filter-label {
   font-size: 12px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--text-soft);
 }
 
 .filter-input-num {

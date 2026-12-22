@@ -39,7 +39,7 @@
 
 .summary-head h2 {
   font-size: 22px;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .meta-list {
@@ -68,7 +68,7 @@
 .meta-val {
   font-size: 14px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .edit-main {

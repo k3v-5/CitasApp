@@ -32,7 +32,7 @@
   position: absolute;
   bottom: 12px;
   left: 12px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(16, 20, 42, 0.92);
 }
 
 .profile-info {
@@ -51,7 +51,7 @@
 
 .profile-heading h1 {
   font-size: 24px;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .meta-list {
@@ -79,7 +79,7 @@
 .meta-val {
   font-size: 14px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .profile-actions {

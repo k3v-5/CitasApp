@@ -10,7 +10,7 @@
 
 .reg-header h2 {
   font-size: 21px;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .reg-header p {
@@ -51,13 +51,13 @@
 }
 
 .gender-pill:hover {
-  border-color: var(--navy);
+  border-color: var(--accent);
 }
 
 .gender-pill.selected {
-  border-color: var(--navy);
-  background: var(--primary-soft);
-  color: var(--navy);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .err-list {

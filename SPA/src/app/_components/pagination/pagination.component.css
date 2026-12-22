@@ -25,15 +25,15 @@
 }
 
 .pager-btn:hover:not(:disabled) {
-  background: var(--bg-subtle);
-  color: var(--navy);
-  border-color: var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
 .pager-btn.active {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--primary);
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: #ffffff;
 }
 
 .pager-btn:disabled {

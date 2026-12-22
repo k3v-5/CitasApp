@@ -71,7 +71,7 @@
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--navy);
+  color: var(--accent-text);
   margin-bottom: 12px;
 }
 
@@ -94,7 +94,7 @@
   border-radius: var(--radius-lg);
   border: 2px dashed var(--border-strong);
   background: var(--bg);
-  color: var(--navy);
+  color: var(--text);
   transition: all 0.16s ease;
 }
 
@@ -114,7 +114,7 @@
 }
 
 .drop-zone.nv-file-over {
-  border-color: var(--navy);
+  border-color: var(--primary);
   background: var(--primary-soft);
 }
 

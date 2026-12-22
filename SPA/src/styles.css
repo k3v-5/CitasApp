@@ -1,60 +1,62 @@
 /* ==========================================================================
-   CitasApp — Friendly DataCamp-Inspired Design System (100% Bootstrap-free)
+   CitasApp — Friendly DataCamp Structure + Cyber Néon Tokio Palette
+   (100% Bootstrap-free)
    ========================================================================== */
 
 :root {
-  /* Core brand palette */
-  --navy: #05192d;
-  --navy-elevated: #0c2640;
-  --navy-soft: #143354;
-  --navy-border: #203c5c;
+  /* Tokio midnight surfaces (layered like DataCamp hero / content bands) */
+  --navy: #070914;
+  --navy-elevated: #10142a;
+  --navy-soft: #192040;
+  --navy-border: #242d57;
 
-  --bg: #f7f7fc;
-  --bg-subtle: #eff1f7;
-  --surface: #ffffff;
-  --surface-hover: #fafbfe;
-  --surface-2: #f1f3f8;
+  --bg: #0b0e1e;
+  --bg-subtle: #141935;
+  --surface: #10142a;
+  --surface-hover: #171d3a;
+  --surface-2: #192040;
 
-  --border: #dfe4ee;
-  --border-strong: #c2cada;
+  --border: #242d57;
+  --border-strong: #35427a;
 
-  --text: #05192d;
-  --text-soft: #314257;
-  --muted: #5d6e82;
+  --text: #f1f5ff;
+  --text-soft: #c8d3f2;
+  --muted: #8d99c2;
 
-  /* DataCamp signature green + friendly companion accents */
-  --primary: #03ef62;
-  --primary-hover: #00d957;
-  --primary-ink: #05192d;
-  --primary-soft: #e2fced;
-  --primary-text: #046c36;
+  /* Tokio magenta + cyan + violet accents */
+  --primary: #ff2e93;
+  --primary-bg: #e01f7e;
+  --primary-hover: #ff459f;
+  --primary-ink: #ffffff;
+  --primary-soft: rgba(255, 46, 147, 0.14);
+  --primary-text: #ff8cc5;
 
-  --accent: #009bd8;
-  --accent-soft: #e5f6fd;
-  --accent-text: #026e9b;
+  --accent: #00e5ff;
+  --accent-soft: rgba(0, 229, 255, 0.13);
+  --accent-text: #6bf0ff;
 
-  --violet: #7933ff;
-  --violet-soft: #f0e8ff;
-  --violet-text: #5b21cc;
+  --violet: #8b5cf6;
+  --violet-soft: rgba(139, 92, 246, 0.16);
+  --violet-text: #c4b5fd;
 
-  --heart: #e53e63;
-  --heart-soft: #ffeef2;
+  --heart: #ff4d6d;
+  --heart-soft: rgba(255, 77, 109, 0.15);
 
-  --amber: #ffce00;
-  --amber-soft: #fff8d6;
-  --amber-text: #855b00;
+  --amber: #ffb020;
+  --amber-soft: rgba(255, 176, 32, 0.14);
+  --amber-text: #ffd078;
 
-  --success: #047a3e;
-  --success-soft: #e2fced;
-  --warning: #b4690e;
-  --warning-soft: #fff5e2;
-  --danger: #d92d4f;
-  --danger-soft: #ffeef1;
+  --success: #22f5a8;
+  --success-soft: rgba(34, 245, 168, 0.14);
+  --warning: #ffb020;
+  --warning-soft: rgba(255, 176, 32, 0.14);
+  --danger: #ff4d6d;
+  --danger-soft: rgba(255, 77, 109, 0.15);
 
-  --shadow-xs: 0 1px 2px rgba(5, 25, 45, 0.05);
-  --shadow-card: 0 2px 6px rgba(5, 25, 45, 0.04), 0 8px 24px -16px rgba(5, 25, 45, 0.14);
-  --shadow-card-hover: 0 10px 26px -12px rgba(5, 25, 45, 0.18);
-  --shadow-popover: 0 16px 38px -10px rgba(5, 25, 45, 0.24);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 18px -10px rgba(0, 0, 0, 0.65);
+  --shadow-card-hover: 0 12px 28px -12px rgba(0, 0, 0, 0.78);
+  --shadow-popover: 0 18px 40px -10px rgba(0, 0, 0, 0.85);
 
   /* Crisp, friendly DataCamp border radii */
   --radius-xs: 4px;
@@ -69,7 +71,7 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *,
@@ -124,21 +126,21 @@ img {
   display: block;
 }
 
-/* Friendly scrollbars */
+/* Scrollbars */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-subtle);
+  background: var(--navy);
 }
 ::-webkit-scrollbar-thumb {
-  background: #c1cad8;
+  background: #2f3a6e;
   border-radius: var(--radius-pill);
-  border: 2px solid var(--bg-subtle);
+  border: 2px solid var(--navy);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #96a4ba;
+  background: #47579c;
 }
 
 /* Layout shell */
@@ -177,8 +179,8 @@ img {
 
 /* Footer */
 .app-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+  background: var(--navy);
+  border-top: 1px solid var(--navy-border);
   padding: 22px 24px;
 }
 
@@ -199,7 +201,7 @@ img {
   align-items: center;
   gap: 8px;
   font-weight: 800;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .footer-dot {
@@ -210,7 +212,7 @@ img {
   display: inline-block;
 }
 
-/* Crisp DataCamp Cards */
+/* Crisp DataCamp Cards with Tokio palette */
 .surface-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -252,14 +254,14 @@ img {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--violet-text);
+  color: var(--accent-text);
   margin-bottom: 6px;
 }
 
 .page-title {
   font-size: clamp(1.55rem, 2.5vw, 2.15rem);
   font-weight: 800;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .page-subtitle {
@@ -281,7 +283,7 @@ img {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .btn:active:not(:disabled) {
@@ -289,15 +291,15 @@ img {
 }
 
 .btn:disabled {
-  opacity: 0.72;
+  opacity: 0.65;
   cursor: not-allowed;
   transform: none;
 }
 
 .btn-primary:disabled {
-  background: #dce3ee;
-  border-color: #dce3ee;
-  color: #4f6076;
+  background: #222a4d;
+  border-color: #2c3661;
+  color: #8f9bc4;
   opacity: 1;
 }
 
@@ -317,32 +319,31 @@ img {
   width: 100%;
 }
 
-/* Signature green DataCamp primary button */
+/* Tokio Magenta Primary Button */
 .btn-primary {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
   color: var(--primary-ink);
 }
 
 .btn-primary:hover:not(:disabled) {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
-  box-shadow: 0 4px 12px rgba(3, 239, 98, 0.32);
 }
 
-/* Deep navy secondary CTA */
+/* Cyan Accent Button */
 .btn-navy {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #ffffff;
+  background: var(--accent-soft);
+  border-color: rgba(0, 229, 255, 0.45);
+  color: var(--accent-text);
 }
 
 .btn-navy:hover:not(:disabled) {
-  background: var(--navy-soft);
-  border-color: var(--navy-soft);
+  background: rgba(0, 229, 255, 0.22);
+  border-color: var(--accent);
+  color: #c8f9ff;
 }
 
-/* Soft heart CTA */
 .btn-heart {
   background: var(--heart);
   border-color: var(--heart);
@@ -350,31 +351,33 @@ img {
 }
 
 .btn-heart:hover:not(:disabled) {
-  background: #d03255;
-  border-color: #d03255;
+  background: #ff6683;
+  border-color: #ff6683;
 }
 
-/* Clean outlined button */
+/* Clean outlined buttons */
 .btn-outline {
   background: var(--surface);
   border-color: var(--border-strong);
-  color: var(--navy);
+  color: var(--text);
 }
 
 .btn-outline:hover:not(:disabled) {
-  border-color: var(--navy);
-  background: var(--bg-subtle);
+  border-color: var(--accent);
+  background: var(--surface-2);
+  color: var(--accent-text);
 }
 
 .btn-outline-light {
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.42);
-  color: #ffffff;
+  border-color: rgba(241, 245, 255, 0.34);
+  color: var(--text);
 }
 
 .btn-outline-light:hover:not(:disabled) {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
 .btn-ghost {
@@ -384,21 +387,21 @@ img {
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: #e5e9f2;
+  background: #232c56;
   border-color: var(--border-strong);
-  color: var(--navy);
+  color: var(--text);
 }
 
 .btn-success {
   background: var(--success-soft);
-  border-color: #8be7b2;
-  color: var(--primary-text);
+  border-color: rgba(34, 245, 168, 0.4);
+  color: var(--success);
 }
 
 .btn-danger {
   background: var(--surface);
-  border-color: #f3b4c1;
-  color: var(--danger);
+  border-color: rgba(255, 77, 109, 0.42);
+  color: #ff8ea4;
 }
 
 .btn-danger:hover:not(:disabled) {
@@ -430,26 +433,26 @@ img {
 
 .chip-green {
   background: var(--primary-soft);
-  border-color: #96eab8;
+  border-color: rgba(255, 46, 147, 0.35);
   color: var(--primary-text);
 }
 
 .chip-violet {
   background: var(--violet-soft);
-  border-color: #d6c2ff;
+  border-color: rgba(139, 92, 246, 0.4);
   color: var(--violet-text);
 }
 
 .chip-sky {
   background: var(--accent-soft);
-  border-color: #aae1f7;
+  border-color: rgba(0, 229, 255, 0.35);
   color: var(--accent-text);
 }
 
 .chip-heart {
   background: var(--heart-soft);
-  border-color: #f8bfd0;
-  color: var(--heart);
+  border-color: rgba(255, 77, 109, 0.4);
+  color: #ff8ea4;
 }
 
 .status-dot {
@@ -483,7 +486,7 @@ img {
 .field-label {
   font-size: 13px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--text-soft);
 }
 
 .input,
@@ -491,10 +494,10 @@ img {
 .textarea {
   width: 100%;
   padding: 10px 13px;
-  background: var(--surface);
+  background: var(--navy);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-md);
-  color: var(--navy);
+  color: var(--text);
   outline: none;
   font-size: 14px;
   font-weight: 500;
@@ -503,28 +506,34 @@ img {
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #8291a5;
+  color: #6b78a4;
   font-weight: 400;
 }
 
 .input:hover,
 .select:hover,
 .textarea:hover {
-  border-color: #9aa7bc;
+  border-color: #4b5da3;
 }
 
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(3, 239, 98, 0.28);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18);
 }
 
 .input.is-invalid,
 .select.is-invalid,
 .textarea.is-invalid {
   border-color: var(--danger);
-  box-shadow: 0 0 0 3px rgba(217, 45, 79, 0.14);
+  box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.18);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(0.2) saturate(3) hue-rotate(148deg);
+  opacity: 0.85;
+  cursor: pointer;
 }
 
 .textarea {
@@ -536,7 +545,7 @@ img {
 .field-error {
   font-size: 12px;
   font-weight: 600;
-  color: var(--danger);
+  color: #ff8ea4;
 }
 
 .alert-banner {
@@ -545,7 +554,7 @@ img {
   gap: 10px;
   padding: 12px 16px;
   border-radius: var(--radius-md);
-  border: 1.5px solid #aae1f7;
+  border: 1.5px solid rgba(0, 229, 255, 0.35);
   background: var(--accent-soft);
   color: var(--accent-text);
   font-size: 13px;
@@ -553,21 +562,21 @@ img {
 }
 
 .alert-banner.warning {
-  border-color: #f3c87c;
+  border-color: rgba(255, 176, 32, 0.45);
   background: var(--warning-soft);
-  color: var(--warning);
+  color: var(--amber-text);
 }
 
 .alert-banner.danger {
-  border-color: #f4b2c1;
+  border-color: rgba(255, 77, 109, 0.45);
   background: var(--danger-soft);
-  color: var(--danger);
+  color: #ff9cb0;
 }
 
 .alert-banner.success {
-  border-color: #8be7b2;
+  border-color: rgba(34, 245, 168, 0.4);
   background: var(--success-soft);
-  color: var(--primary-text);
+  color: var(--success);
 }
 
 /* Segmented Controls */
@@ -576,7 +585,7 @@ img {
   align-items: center;
   gap: 3px;
   padding: 4px;
-  background: var(--bg-subtle);
+  background: var(--navy);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   flex-wrap: wrap;
@@ -598,14 +607,13 @@ img {
 }
 
 .segmented-btn:hover {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .segmented-btn.active {
-  background: var(--surface);
-  border-color: var(--border);
-  color: var(--navy);
-  box-shadow: var(--shadow-xs);
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--accent-text);
 }
 
 /* Clean DataCamp Tabs */
@@ -636,11 +644,11 @@ img {
 }
 
 .dc-tab:hover {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .dc-tab.active {
-  color: var(--navy);
+  color: var(--text);
 }
 
 .dc-tab.active::after {
@@ -676,9 +684,9 @@ img {
   width: 56px;
   height: 56px;
   border-radius: var(--radius-lg);
-  background: var(--violet-soft);
-  border: 1px solid #d6c2ff;
-  color: var(--violet);
+  background: var(--accent-soft);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  color: var(--accent-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -687,7 +695,7 @@ img {
 
 .empty-state h3 {
   font-size: 18px;
-  color: var(--navy);
+  color: var(--text);
 }
 
 .empty-state p {
@@ -705,13 +713,13 @@ img {
   background: var(--navy) !important;
 }
 
-/* ngx-toastr friendly overrides */
+/* ngx-toastr Tokio overrides */
 #toast-container > div {
-  background-color: #ffffff !important;
-  border: 1.5px solid var(--border) !important;
+  background-color: #10142a !important;
+  border: 1.5px solid var(--border-strong) !important;
   border-radius: var(--radius-md) !important;
   box-shadow: var(--shadow-popover) !important;
-  color: var(--navy) !important;
+  color: var(--text) !important;
   background-image: none !important;
   padding: 14px 18px 14px 20px !important;
   font-family: var(--font-sans) !important;
@@ -720,11 +728,11 @@ img {
 }
 
 #toast-container > .toast-success {
-  border-left: 5px solid var(--primary) !important;
+  border-left: 5px solid var(--success) !important;
 }
 
 #toast-container > .toast-error {
-  border-left: 5px solid var(--danger) !important;
+  border-left: 5px solid var(--primary) !important;
 }
 
 #toast-container > .toast-info {
@@ -736,7 +744,7 @@ img {
 }
 
 #toast-container .toast-title {
-  color: var(--navy) !important;
+  color: var(--text) !important;
   font-weight: 800 !important;
 }
 
@@ -746,8 +754,8 @@ img {
 }
 
 #toast-container .toast-progress {
-  background: var(--navy) !important;
-  opacity: 0.25 !important;
+  background: var(--accent) !important;
+  opacity: 0.65 !important;
   height: 3px !important;
 }
 
@@ -757,7 +765,7 @@ img {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #ffffff;
+  color: var(--accent-text);
 }
 
 /* Shared responsive member grid */
