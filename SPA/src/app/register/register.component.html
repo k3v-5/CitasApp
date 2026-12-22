@@ -5,9 +5,8 @@
   class="reg-form"
 >
   <div class="reg-header">
-    <span class="page-eyebrow">Nuevo perfil</span>
-    <h2>Regístrate en <span class="text-gradient">CitasApp</span></h2>
-    <p>Completa tus datos para comenzar a conectar.</p>
+    <h2>Crea tu cuenta gratis</h2>
+    <p>Completa tus datos para conocer gente nueva.</p>
   </div>
 
   <div class="field">
@@ -74,13 +73,13 @@
   <div class="reg-actions">
     <button
       [disabled]="!registerForm.valid"
-      class="btn btn-neon"
+      class="btn btn-primary btn-lg"
       type="submit"
     >
-      Crear cuenta
+      Crear mi cuenta
     </button>
-    <button class="btn btn-ghost" type="button" (click)="cancel()">
-      Cancelar
+    <button class="btn btn-outline" type="button" (click)="cancel()">
+      Ya tengo cuenta
     </button>
   </div>
 </form>

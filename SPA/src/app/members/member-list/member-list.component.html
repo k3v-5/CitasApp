@@ -2,12 +2,12 @@
   <div class="page-header">
     <div>
       <span class="page-eyebrow">
-        <span class="status-dot cyan"></span>
+        <span class="status-dot"></span>
         Descubrir
       </span>
-      <h1 class="page-title">Tus coincidencias</h1>
+      <h1 class="page-title">Personas cerca de ti</h1>
       <p class="page-subtitle tabular" *ngIf="pagination">
-        {{ pagination.totalItems }} perfiles encontrados según tus filtros
+        {{ pagination.totalItems }} perfiles disponibles según tus filtros
       </p>
     </div>
 
@@ -18,7 +18,7 @@
         [class.active]="userParams.orderBy === 'lastActive'"
         (click)="setOrderBy('lastActive')"
       >
-        Actividad
+        Recientes
       </button>
       <button
         type="button"
@@ -26,7 +26,7 @@
         [class.active]="userParams.orderBy === 'created'"
         (click)="setOrderBy('created')"
       >
-        Registro
+        Nuevos
       </button>
       <button
         type="button"
@@ -42,7 +42,7 @@
   <form
     *ngIf="userParams"
     #form="ngForm"
-    class="filter-bar surface-card"
+    class="filter-bar surface-card accent-top-sky"
     (ngSubmit)="applyFilters()"
     autocomplete="off"
   >
@@ -87,8 +87,8 @@
     </div>
 
     <div class="filter-actions">
-      <button class="btn btn-neon btn-sm" type="submit">Aplicar filtros</button>
-      <button class="btn btn-ghost btn-sm" type="button" (click)="resetFilters()">
+      <button class="btn btn-primary btn-sm" type="submit">Aplicar filtros</button>
+      <button class="btn btn-outline btn-sm" type="button" (click)="resetFilters()">
         Reiniciar
       </button>
     </div>
@@ -105,9 +105,9 @@
         <path d="m21 21-4.3-4.3"/>
       </svg>
     </div>
-    <h3>Sin coincidencias por ahora</h3>
-    <p>Prueba ampliando el rango de edad o reinicia los filtros para ver más perfiles.</p>
-    <button type="button" class="btn btn-cyan btn-sm" (click)="resetFilters()">Reiniciar filtros</button>
+    <h3>No encontramos perfiles con esos filtros</h3>
+    <p>Amplía el rango de edad o reinicia los filtros para seguir descubriendo personas.</p>
+    <button type="button" class="btn btn-primary btn-sm" (click)="resetFilters()">Reiniciar filtros</button>
   </div>
 
   <div class="pager-wrap" *ngIf="pagination && members.length > 0">

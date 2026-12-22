@@ -2,13 +2,26 @@
   <div class="spinner-label">Cargando...</div>
 </ngx-spinner>
 
-<app-nav></app-nav>
+<div class="app-shell">
+  <app-nav></app-nav>
 
-<main
-  class="app-main"
-  [class.with-rail]="(accountService.currentUser$ | async) !== null"
->
-  <div class="container-app">
-    <router-outlet></router-outlet>
-  </div>
-</main>
+  <main
+    class="app-main"
+    [class.has-dock]="(accountService.currentUser$ | async) !== null"
+  >
+    <div class="container-app" [class.full-bleed]="isHomeRoute">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="app-footer-inner">
+      <span class="footer-brand">
+        <span class="footer-dot"></span>
+        CitasApp
+      </span>
+      <span>Hecho para crear conexiones reales, en un espacio claro y seguro.</span>
+      <a routerLink="/errors" style="color: var(--muted); font-weight: 600;">Diagnóstico</a>
+    </div>
+  </footer>
+</div>

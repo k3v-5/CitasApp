@@ -10,7 +10,7 @@ import { Router } from "@angular/router";
 export class NavComponent {
   model: { username: string; password: string } = { username: "", password: "" };
   menuOpen = false;
-  mobileLoginOpen = false;
+  loginModalOpen = false;
 
   constructor(
     public accountService: AccountService,
@@ -30,18 +30,27 @@ export class NavComponent {
     this.accountService.login(this.model).subscribe({
       next: () => {
         this.model = { username: "", password: "" };
-        this.mobileLoginOpen = false;
+        this.loginModalOpen = false;
         this.router.navigateByUrl("/members");
       },
     });
+  }
+
+  goToAuth(mode: "login" | "register"): void {
+    this.loginModalOpen = false;
+    if (mode === "login") {
+      this.loginModalOpen = true;
+    } else {
+      this.router.navigate(["/"], { queryParams: { modo: "registro" } });
+    }
   }
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
   }
 
-  toggleMobileLogin(): void {
-    this.mobileLoginOpen = !this.mobileLoginOpen;
+  closeLoginModal(): void {
+    this.loginModalOpen = false;
   }
 
   logout(): void {

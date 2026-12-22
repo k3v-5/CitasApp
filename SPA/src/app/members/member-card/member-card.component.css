@@ -1,25 +1,25 @@
 .mcard {
-  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .mcard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 46, 147, 0.52);
-  box-shadow: 0 0 28px -8px rgba(255, 46, 147, 0.45), 0 20px 36px -18px rgba(0, 0, 0, 0.9);
+  transform: translateY(-3px);
+  border-color: var(--navy);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .mcard-media {
   position: relative;
-  aspect-ratio: 4 / 4.6;
+  aspect-ratio: 4 / 4.5;
   overflow: hidden;
-  background: var(--surface-2);
+  background: var(--bg-subtle);
 }
 
 .mcard-img-link {
@@ -32,17 +32,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.42s ease;
+  transition: transform 0.35s ease;
 }
 
 .mcard:hover .mcard-img {
-  transform: scale(1.07);
+  transform: scale(1.05);
 }
 
 .mcard-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 9, 20, 0) 48%, rgba(7, 9, 20, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(5, 25, 45, 0) 56%, rgba(5, 25, 45, 0.58) 100%);
   pointer-events: none;
 }
 
@@ -53,10 +53,10 @@
   bottom: 12px;
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   opacity: 0;
-  transform: translateY(12px);
-  transition: all 0.22s ease;
+  transform: translateY(10px);
+  transition: all 0.2s ease;
 }
 
 .mcard:hover .mcard-actions,
@@ -75,16 +75,16 @@
 .action-orb {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(16, 20, 42, 0.86);
-  backdrop-filter: blur(8px);
-  color: var(--text);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  color: var(--navy);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 4px 12px rgba(5, 25, 45, 0.22);
+  transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .action-orb svg {
@@ -93,26 +93,26 @@
 }
 
 .action-orb:hover {
-  transform: scale(1.1);
-  border-color: var(--accent);
-  color: var(--accent-text);
+  transform: translateY(-2px);
+  border-color: var(--navy);
+  background: var(--bg-subtle);
 }
 
 .action-orb.orb-like {
-  background: var(--gradient-pink);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: var(--shadow-pink);
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--navy);
 }
 
 .action-orb.orb-like:hover {
-  box-shadow: 0 0 28px rgba(255, 46, 147, 0.8);
-  color: #fff;
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 .action-orb.orb-msg:hover {
-  background: var(--accent-soft);
-  box-shadow: var(--shadow-cyan);
+  background: var(--violet);
+  border-color: var(--violet);
+  color: #ffffff;
 }
 
 .mcard-body {
@@ -120,43 +120,46 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  border-top: 1px solid var(--border);
 }
 
 .mcard-title {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: var(--text);
+  color: var(--navy);
 }
 
 .mcard-name {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .mcard-age {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent-text);
-  background: var(--accent-soft);
-  padding: 1px 8px;
-  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--violet-text);
+  background: var(--violet-soft);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
 }
 
 .mcard-city {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
+  font-weight: 500;
 }
 
 .mcard-city svg {
   width: 13px;
   height: 13px;
   flex-shrink: 0;
+  color: var(--accent);
 }

@@ -2,12 +2,12 @@
   <div class="page-header">
     <div>
       <span class="page-eyebrow">
-        <span class="status-dot cyan"></span>
+        <span class="status-dot sky"></span>
         Bandeja privada
       </span>
       <h1 class="page-title">Mensajes</h1>
       <p class="page-subtitle">
-        Revisa tus conversaciones recientes y responde al instante.
+        Sigue tus conversaciones y responde en un clic.
       </p>
     </div>
 
@@ -93,7 +93,7 @@
                 : message.senderUsername) | titlecase
             }}
           </strong>
-          <span class="chip chip-cyan" *ngIf="container === 'Unread'">Nuevo</span>
+          <span class="chip chip-green" *ngIf="container === 'Unread'">Nuevo</span>
           <span class="msg-time">{{ message.messageSent + "Z" | timeago }}</span>
         </div>
         <p class="msg-preview">{{ message.content }}</p>
