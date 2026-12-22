@@ -244,7 +244,8 @@ img {
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.62;
+  filter: grayscale(0.25);
   cursor: not-allowed;
   box-shadow: none !important;
 }
@@ -427,6 +428,12 @@ img {
 .input::placeholder,
 .textarea::placeholder {
   color: #626e98;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.88) sepia(0.25) saturate(3) hue-rotate(148deg);
+  opacity: 0.85;
+  cursor: pointer;
 }
 
 .input:focus,

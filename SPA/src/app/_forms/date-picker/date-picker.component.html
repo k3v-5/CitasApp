@@ -1,6 +1,7 @@
 <div class="field">
-  <label class="field-label" *ngIf="label">{{ label }}</label>
+  <label class="field-label" *ngIf="label" [attr.for]="label">{{ label }}</label>
   <input
+    [id]="label || null"
     type="date"
     [class.is-invalid]="control.touched && control.invalid"
     class="input"
