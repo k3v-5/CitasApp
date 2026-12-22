@@ -289,9 +289,16 @@ img {
 }
 
 .btn:disabled {
-  opacity: 0.52;
+  opacity: 0.72;
   cursor: not-allowed;
   transform: none;
+}
+
+.btn-primary:disabled {
+  background: #dce3ee;
+  border-color: #dce3ee;
+  color: #4f6076;
+  opacity: 1;
 }
 
 .btn-sm {

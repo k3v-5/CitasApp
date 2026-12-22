@@ -103,10 +103,10 @@
 
 <!-- Friendly Login Modal (accessible from any guest route) -->
 <div class="dc-modal-backdrop" *ngIf="loginModalOpen" (click)="closeLoginModal()">
-  <div class="dc-modal surface-card accent-top-green" (click)="$event.stopPropagation()">
+  <div class="dc-modal surface-card accent-top-green" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle" (click)="$event.stopPropagation()">
     <div class="dc-modal-head">
       <div>
-        <h2>¡Bienvenido de nuevo!</h2>
+        <h2 id="loginModalTitle">¡Bienvenido de nuevo!</h2>
         <p>Ingresa con tu cuenta para continuar.</p>
       </div>
       <button type="button" class="btn btn-ghost btn-icon btn-sm" (click)="closeLoginModal()" aria-label="Cerrar">
