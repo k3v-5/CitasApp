@@ -13,8 +13,8 @@ export class SpinnerService {
     this.spinnerRequestCount++;
     this.spinnerService.show(undefined, {
       type: "square-jelly-box",
-      bdColor: "rgba(7, 9, 20, 0.72)",
-      color: "#00E5FF",
+      bdColor: "rgba(5, 25, 45, 0.72)",
+      color: "#03EF62",
       size: "medium",
     });
   }

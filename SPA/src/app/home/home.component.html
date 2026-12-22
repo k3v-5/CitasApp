@@ -1,88 +1,175 @@
-<section class="hero-grid fade-up" *ngIf="!registerMode">
-  <div class="hero-copy">
-    <span class="chip chip-cyan">
-      <span class="status-dot cyan"></span>
-      Edición Cyber Néon Tokio
-    </span>
+<!-- DataCamp-style Deep Navy Hero Band -->
+<section class="hero-band">
+  <!-- Playful flat geometric shapes (zero neon blur) -->
+  <div class="geo geo-green" aria-hidden="true"></div>
+  <div class="geo geo-violet" aria-hidden="true"></div>
+  <div class="geo geo-sky" aria-hidden="true"></div>
 
-    <h1 class="hero-title">
-      Encuentra tu pareja <span class="text-gradient">perfecta</span>
-    </h1>
+  <div class="hero-inner">
+    <div class="hero-copy fade-up">
+      <span class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Nueva experiencia · Simple y segura
+      </span>
 
-    <p class="hero-lead">
-      Regístrate para descubrir perfiles reales, conectar por afinidad y conversar en tiempo real dentro de una interfaz diseñada para destacar de noche.
-    </p>
+      <h1 class="hero-title">
+        Conoce personas reales con tu misma <span>energía</span>
+      </h1>
 
-    <div class="hero-cta">
-      <button
-        *ngIf="!(accountService.currentUser$ | async)"
-        type="button"
-        (click)="registerToggle()"
-        class="btn btn-neon btn-lg"
-      >
-        Crear mi cuenta
-      </button>
-      <a
-        *ngIf="accountService.currentUser$ | async"
-        routerLink="/members"
-        class="btn btn-neon btn-lg"
-      >
-        Explorar parejas
-      </a>
-      <button type="button" (click)="registerToggle()" class="btn btn-cyan btn-lg">
-        {{ (accountService.currentUser$ | async) ? "Registrar otro perfil" : "Conocer más" }}
-      </button>
-    </div>
+      <p class="hero-lead">
+        Explora perfiles auténticos, descubre intereses en común y empieza conversaciones naturales en un espacio diseñado para sentirse bien.
+      </p>
 
-    <div class="hero-stats">
-      <div class="stat-pill">
-        <strong class="tabular">100%</strong>
-        <span>Perfiles reales</span>
-      </div>
-      <div class="stat-pill">
-        <strong class="tabular">HD</strong>
-        <span>Galería de fotos</span>
-      </div>
-      <div class="stat-pill">
-        <strong class="tabular">24/7</strong>
-        <span>Chat privado</span>
-      </div>
-    </div>
-  </div>
+      <ul class="hero-checks">
+        <li>
+          <span class="check-icon">&#10003;</span>
+          Perfiles con fotos y gustos claros
+        </li>
+        <li>
+          <span class="check-icon">&#10003;</span>
+          Filtros rápidos por edad, ciudad y actividad
+        </li>
+        <li>
+          <span class="check-icon">&#10003;</span>
+          Mensajes privados directos y sin complicaciones
+        </li>
+      </ul>
 
-  <div class="hero-visual" aria-hidden="true">
-    <div class="glow-orb orb-pink"></div>
-    <div class="glow-orb orb-cyan"></div>
-
-    <div class="preview-card preview-back">
-      <div class="preview-avatar avatar-cyan"></div>
-      <div class="preview-meta preview-meta-right">
-        <div class="preview-name">Mateo, 28</div>
-        <div class="preview-city">Guadalajara</div>
+      <div class="hero-cta-row" *ngIf="accountService.currentUser$ | async">
+        <a routerLink="/members" class="btn btn-primary btn-lg">
+          Ir a Descubrir &rarr;
+        </a>
+        <a routerLink="/messages" class="btn btn-outline-light btn-lg">
+          Ver mis mensajes
+        </a>
       </div>
     </div>
 
-    <div class="preview-card preview-front">
-      <div class="preview-badge">
-        <span class="status-dot"></span>
-        En línea ahora
-      </div>
-      <div class="preview-avatar avatar-pink">
-        <span class="preview-monogram">V</span>
-      </div>
-      <div class="preview-meta">
-        <div>
-          <div class="preview-name">Valentina, 26</div>
-          <div class="preview-city">CDMX · Diseño &amp; Café</div>
+    <!-- Clean White Auth Card right in the hero -->
+    <div class="hero-card-col fade-up" *ngIf="!(accountService.currentUser$ | async)">
+      <div class="auth-card surface-card accent-top-green">
+        <div class="auth-switch" role="tablist">
+          <button
+            type="button"
+            class="auth-switch-btn"
+            [class.active]="authMode === 'login'"
+            (click)="setMode('login')"
+          >
+            Iniciar sesión
+          </button>
+          <button
+            type="button"
+            class="auth-switch-btn"
+            [class.active]="authMode === 'register'"
+            (click)="setMode('register')"
+          >
+            Crear cuenta
+          </button>
         </div>
-        <span class="preview-heart">&#9829;</span>
+
+        <form
+          *ngIf="authMode === 'login'"
+          (ngSubmit)="login()"
+          autocomplete="off"
+          class="hero-login-form"
+        >
+          <div class="auth-heading">
+            <h2>¡Hola de nuevo!</h2>
+            <p>Entra a tu cuenta para ver tus likes y mensajes.</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="heroUser">Usuario</label>
+            <input
+              id="heroUser"
+              name="heroUser"
+              [(ngModel)]="loginModel.username"
+              type="text"
+              class="input"
+              placeholder="Ej. misty"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="heroPass">Contraseña</label>
+            <input
+              id="heroPass"
+              name="heroPass"
+              [(ngModel)]="loginModel.password"
+              type="password"
+              class="input"
+              placeholder="Tu contraseña"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            Iniciar sesión
+          </button>
+
+          <p class="auth-hint">
+            ¿Primera vez aquí?
+            <button type="button" class="auth-link" (click)="setMode('register')">
+              Crea tu perfil en 1 minuto
+            </button>
+          </p>
+        </form>
+
+        <app-register
+          *ngIf="authMode === 'register'"
+          (cancelRegister)="cancelRegisterMode($event)"
+        ></app-register>
+      </div>
+    </div>
+
+    <!-- Friendly Summary Card when already signed in -->
+    <div class="hero-card-col fade-up" *ngIf="accountService.currentUser$ | async as user">
+      <div class="auth-card surface-card accent-top-violet signed-card">
+        <img
+          [src]="user.photoUrl || './assets/user.png'"
+          [alt]="user.knownAs || user.username"
+          class="signed-avatar"
+        />
+        <span class="chip chip-green">Sesión activa</span>
+        <h2>¡Qué bueno verte, {{ user.knownAs || user.username }}!</h2>
+        <p>Ya tienes todo listo para descubrir perfiles nuevos o revisar tus mensajes.</p>
+        <div class="signed-actions">
+          <a routerLink="/members" class="btn btn-primary btn-block">Explorar perfiles</a>
+          <a routerLink="/member/edit" class="btn btn-outline btn-block">Editar mi perfil</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="register-stage fade-up" *ngIf="registerMode">
-  <div class="register-card glass-card">
-    <app-register (cancelRegister)="cancelRegisterMode($event)"></app-register>
+<!-- Friendly 3-Step Feature Band -->
+<section class="steps-section">
+  <div class="steps-inner">
+    <div class="steps-head">
+      <span class="page-eyebrow">Así de fácil</span>
+      <h2>Tu próxima gran conversación en 3 pasos</h2>
+      <p>Sin ruido visual ni procesos largos. Todo está pensado para que disfrutes conocer gente.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card surface-card accent-top-green">
+        <span class="step-num green">01</span>
+        <h3>Crea tu perfil</h3>
+        <p>Agrega tus fotos favoritas, cuéntanos qué te apasiona y comparte lo que buscas.</p>
+      </article>
+
+      <article class="step-card surface-card accent-top-sky">
+        <span class="step-num sky">02</span>
+        <h3>Descubre afinidades</h3>
+        <p>Filtra por edad, género y actividad reciente para encontrar perfiles cerca de tus intereses.</p>
+      </article>
+
+      <article class="step-card surface-card accent-top-violet">
+        <span class="step-num violet">03</span>
+        <h3>Conecta y conversa</h3>
+        <p>Da Me gusta, guarda tus favoritos en Mis likes y escribe mensajes privados en cualquier momento.</p>
+      </article>
+    </div>
   </div>
 </section>

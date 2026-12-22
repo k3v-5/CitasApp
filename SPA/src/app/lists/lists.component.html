@@ -2,8 +2,8 @@
   <div class="page-header">
     <div>
       <span class="page-eyebrow">
-        <span class="status-dot pink"></span>
-        Conexiones
+        <span class="status-dot heart"></span>
+        Mis likes
       </span>
       <h1 class="page-title">
         {{ predicate === "liked" ? "Quienes me gustan" : "A quienes les gusto" }}
@@ -51,7 +51,7 @@
           : "Cuando alguien te dé Me gusta, aparecerá en esta vista."
       }}
     </p>
-    <a routerLink="/members" class="btn btn-neon btn-sm">Ir a Parejas</a>
+    <a routerLink="/members" class="btn btn-primary btn-sm">Ir a Descubrir</a>
   </div>
 
   <div class="pager-wrap" *ngIf="pagination && members && members.length > 0">

@@ -1,31 +1,41 @@
-<section class="surface-card fade-up" style="padding: 28px; max-width: 760px; margin: 24px auto; display: flex; flex-direction: column; gap: 18px;">
+<section class="surface-card accent-top-sky fade-up" style="padding: 30px; max-width: 780px; margin: 20px auto; display: flex; flex-direction: column; gap: 18px;">
   <div>
-    <span class="page-eyebrow">Diagnóstico</span>
-    <h1 class="page-title" style="font-size: 24px;">Pruebas de errores HTTP</h1>
-    <p class="page-subtitle">Ejecuta cada endpoint de prueba para verificar interceptores y notificaciones néon.</p>
+    <span class="page-eyebrow" style="color: var(--accent-text);">Herramienta interna</span>
+    <h1 class="page-title" style="font-size: 26px;">Centro de diagnóstico</h1>
+    <p class="page-subtitle">
+      Prueba las respuestas HTTP y notificaciones conectadas a <code>{{ baseUrl }}</code>.
+    </p>
   </div>
 
   <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-    <button type="button" class="btn btn-cyan btn-sm" (click)="get400ValidationError()">
-      Test 400 Validación
+    <button type="button" class="btn btn-primary btn-sm" (click)="get400ValidationError()">
+      Validación 400
     </button>
-    <button type="button" class="btn btn-ghost btn-sm" (click)="get400Error()">
-      Test 400
+    <button type="button" class="btn btn-outline btn-sm" (click)="get400Error()">
+      Solicitud 400
     </button>
-    <button type="button" class="btn btn-ghost btn-sm" (click)="get401Error()">
-      Test 401
+    <button type="button" class="btn btn-outline btn-sm" (click)="get401Error()">
+      No autorizado 401
     </button>
-    <button type="button" class="btn btn-ghost btn-sm" (click)="get404Error()">
-      Test 404
+    <button type="button" class="btn btn-outline btn-sm" (click)="get404Error()">
+      No encontrado 404
     </button>
     <button type="button" class="btn btn-danger btn-sm" (click)="get500Error()">
-      Test 500
+      Error servidor 500
     </button>
   </div>
 
-  <div class="alert-banner danger" *ngIf="ValidationErrors.length > 0">
+  <div class="alert-banner" *ngIf="lastStatus">
+    <span>{{ lastStatus }}</span>
+  </div>
+
+  <div class="alert-banner danger" *ngIf="validationErrors.length > 0">
     <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px;">
-      <li *ngFor="let error of ValidationErrors">{{ error }}</li>
+      <li *ngFor="let error of validationErrors">{{ error }}</li>
     </ul>
+  </div>
+
+  <div>
+    <a routerLink="/" class="btn btn-ghost btn-sm">&larr; Volver al inicio</a>
   </div>
 </section>

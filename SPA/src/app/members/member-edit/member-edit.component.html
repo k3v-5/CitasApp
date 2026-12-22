@@ -2,21 +2,21 @@
   <div class="page-header">
     <div>
       <span class="page-eyebrow">
-        <span class="status-dot pink"></span>
-        Cuenta
+        <span class="status-dot violet"></span>
+        Mi cuenta
       </span>
       <h1 class="page-title">Tu perfil</h1>
-      <p class="page-subtitle">Personaliza tu presentación y administra tus fotografías.</p>
+      <p class="page-subtitle">Actualiza tu información y administra tus fotografías.</p>
     </div>
 
     <div class="alert-banner warning" *ngIf="editForm.dirty">
-      <strong>Cambios sin guardar:</strong> recuerda presionar Guardar antes de salir.
+      <strong>Tienes cambios sin guardar:</strong> presiona Guardar cambios antes de salir.
     </div>
   </div>
 
   <div class="edit-grid">
     <!-- Summary Card -->
-    <aside class="profile-summary surface-card">
+    <aside class="profile-summary surface-card accent-top-violet">
       <div class="summary-photo-wrap">
         <img
           [src]="member.photoUrl || './assets/user.png'"
@@ -28,7 +28,7 @@
       <div class="summary-body">
         <div class="summary-head">
           <h2>{{ member.knownAs }}</h2>
-          <span class="chip chip-cyan tabular">{{ member.age }}</span>
+          <span class="chip chip-sky tabular">{{ member.age }} años</span>
         </div>
 
         <div class="meta-list">
@@ -50,7 +50,7 @@
           type="submit"
           form="editForm"
           [disabled]="!editForm.dirty"
-          class="btn btn-neon btn-block"
+          class="btn btn-primary btn-block"
         >
           Guardar cambios
         </button>
@@ -59,10 +59,10 @@
 
     <!-- Tabs Card -->
     <div class="surface-card edit-main">
-      <nav class="neon-tabs">
+      <nav class="dc-tabs">
         <button
           type="button"
-          class="neon-tab"
+          class="dc-tab"
           [class.active]="activeTab === 'perfil'"
           (click)="activeTab = 'perfil'"
         >
@@ -70,7 +70,7 @@
         </button>
         <button
           type="button"
-          class="neon-tab"
+          class="dc-tab"
           [class.active]="activeTab === 'fotos'"
           (click)="activeTab = 'fotos'"
         >
@@ -78,7 +78,7 @@
         </button>
       </nav>
 
-      <div class="neon-tab-body" [hidden]="activeTab !== 'perfil'">
+      <div class="dc-tab-body" [hidden]="activeTab !== 'perfil'">
         <form #editForm="ngForm" id="editForm" (ngSubmit)="updateMember()">
           <div class="field">
             <label class="field-label" for="intro">Descripción</label>
@@ -93,14 +93,14 @@
           </div>
 
           <div class="field">
-            <label class="field-label" for="looking">Buscando</label>
+            <label class="field-label" for="looking">Qué buscas</label>
             <textarea
               id="looking"
               class="textarea"
               [(ngModel)]="member.lookingFor"
               name="lookingFor"
               rows="4"
-              placeholder="¿Qué tipo de conexión buscas?"
+              placeholder="¿Qué tipo de conexión te gustaría encontrar?"
             ></textarea>
           </div>
 
@@ -112,7 +112,7 @@
               [(ngModel)]="member.interests"
               name="interests"
               rows="3"
-              placeholder="Música, café, fotografía, videojuegos..."
+              placeholder="Café, música, senderismo, fotografía..."
             ></textarea>
           </div>
 
@@ -141,7 +141,7 @@
         </form>
       </div>
 
-      <div class="neon-tab-body" *ngIf="activeTab === 'fotos'">
+      <div class="dc-tab-body" *ngIf="activeTab === 'fotos'">
         <app-photo-editor [member]="member"></app-photo-editor>
       </div>
     </div>

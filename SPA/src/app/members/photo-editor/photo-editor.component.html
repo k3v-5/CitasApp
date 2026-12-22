@@ -9,7 +9,7 @@
         <button
           type="button"
           class="btn btn-sm"
-          [ngClass]="photo.isMain ? 'btn-success' : 'btn-cyan'"
+          [ngClass]="photo.isMain ? 'btn-success' : 'btn-outline'"
           [disabled]="photo.isMain"
           (click)="setMainPhoto(photo)"
         >
@@ -52,7 +52,7 @@
       </div>
 
       <div class="file-pickers">
-        <label class="btn btn-cyan btn-sm file-label">
+        <label class="btn btn-outline btn-sm file-label">
           Subir varias
           <input type="file" ng2FileSelect [uploader]="uploader" multiple hidden />
         </label>
@@ -88,7 +88,7 @@
       <div class="queue-actions">
         <button
           type="button"
-          class="btn btn-neon btn-sm"
+          class="btn btn-primary btn-sm"
           (click)="uploader?.uploadAll()"
           [disabled]="!uploader?.getNotUploadedItems()?.length"
         >

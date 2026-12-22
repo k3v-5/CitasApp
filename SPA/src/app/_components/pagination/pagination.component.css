@@ -1,11 +1,11 @@
 .pager {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px;
+  gap: 5px;
+  padding: 5px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -14,29 +14,29 @@
   min-width: 36px;
   height: 36px;
   padding: 0 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-soft);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: all 0.14s ease;
 }
 
 .pager-btn:hover:not(:disabled) {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--navy);
+  border-color: var(--border);
 }
 
 .pager-btn.active {
-  background: var(--gradient-pink);
-  color: #ffffff;
-  box-shadow: var(--shadow-pink);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--primary);
 }
 
 .pager-btn:disabled {
-  opacity: 0.32;
+  opacity: 0.35;
   cursor: not-allowed;
 }

@@ -1,4 +1,6 @@
 import { Component, OnInit } from "@angular/core";
+import { NavigationEnd, Router } from "@angular/router";
+import { filter } from "rxjs";
 import { AccountService } from "./_services/account.service";
 import { User } from "./_models/user";
 
@@ -9,8 +11,20 @@ import { User } from "./_models/user";
 })
 export class AppComponent implements OnInit {
   title = "Citas App";
+  isHomeRoute = true;
 
-  constructor(public accountService: AccountService) {}
+  constructor(
+    public accountService: AccountService,
+    private router: Router
+  ) {
+    this.router.events
+      .pipe(filter((event) => event instanceof NavigationEnd))
+      .subscribe((event) => {
+        const nav = event as NavigationEnd;
+        const url = nav.urlAfterRedirects.split("?")[0];
+        this.isHomeRoute = url === "/" || url === "";
+      });
+  }
 
   ngOnInit(): void {
     this.setCurrentUser();

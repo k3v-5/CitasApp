@@ -1,22 +1,22 @@
 .reg-form {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 .reg-header {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .reg-header h2 {
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 21px;
+  color: var(--navy);
 }
 
 .reg-header p {
   font-size: 13px;
   color: var(--muted);
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .reg-grid {
@@ -28,22 +28,22 @@
 .gender-pills {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 8px;
 }
 
 .gender-pill {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 14px;
+  padding: 9px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
-  color: var(--muted);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-soft);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.14s ease;
 }
 
 .gender-pill input {
@@ -51,15 +51,13 @@
 }
 
 .gender-pill:hover {
-  border-color: var(--border-strong);
-  color: var(--text);
+  border-color: var(--navy);
 }
 
 .gender-pill.selected {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  box-shadow: 0 0 18px -6px rgba(0, 229, 255, 0.5);
+  border-color: var(--navy);
+  background: var(--primary-soft);
+  color: var(--navy);
 }
 
 .err-list {
@@ -69,18 +67,14 @@
 }
 
 .reg-actions {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 @media (max-width: 520px) {
   .reg-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .reg-actions {
     grid-template-columns: 1fr;
   }
 }
