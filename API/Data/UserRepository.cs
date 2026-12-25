@@ -1,4 +1,3 @@
-
 using API.DTOS;
 using API.Entities;
 using API.Helpers;
@@ -12,14 +11,14 @@ namespace API.Data
     public class UserRepository : IUserRepository
     {
         private readonly DataContext _context;
-
         private readonly IMapper _mapper;
+
         public UserRepository(DataContext context, IMapper mapper)
         {
             _context = context;
             _mapper = mapper;
         }
-        
+
         public async Task<MemberDto> GetMemberAsync(string username)
         {
             if (string.IsNullOrWhiteSpace(username)) return null;
@@ -40,10 +39,21 @@ namespace API.Data
                 query = query.Where(u => u.UserName.ToLower() != current);
             }
 
-            if (!string.IsNullOrWhiteSpace(userParams.Gender))
+            if (!string.IsNullOrWhiteSpace(userParams.Gender) &&
+                !string.Equals(userParams.Gender.Trim(), "all", StringComparison.OrdinalIgnoreCase))
             {
                 var gender = userParams.Gender.Trim().ToLower();
                 query = query.Where(u => u.Gender.ToLower() == gender);
+            }
+
+            if (!string.IsNullOrWhiteSpace(userParams.Search))
+            {
+                var term = userParams.Search.Trim().ToLower();
+                query = query.Where(u =>
+                    (u.City != null && u.City.ToLower().Contains(term)) ||
+                    (u.Country != null && u.Country.ToLower().Contains(term)) ||
+                    (u.KnownAs != null && u.KnownAs.ToLower().Contains(term)) ||
+                    (u.Interests != null && u.Interests.ToLower().Contains(term)));
             }
 
             var minAge = Math.Clamp(userParams.MinAge, 18, 120);
@@ -83,9 +93,8 @@ namespace API.Data
         public async Task<IEnumerable<AppUser>> GetUsersAsync()
         {
             return await _context.Users
-            .Include(p => p.Photos)
-            .ToListAsync();
-
+                .Include(p => p.Photos)
+                .ToListAsync();
         }
 
         public async Task<bool> SaveAllAsync()
@@ -97,7 +106,5 @@ namespace API.Data
         {
             _context.Entry(user).State = EntityState.Modified;
         }
-
-        
     }
 }

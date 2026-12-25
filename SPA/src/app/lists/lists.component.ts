@@ -10,10 +10,11 @@ import { Pagination } from "../_models/pagination";
 })
 export class ListsComponent implements OnInit {
   members: Member[] | undefined;
-  predicate = "liked";
+  predicate: "matches" | "liked" | "likedBy" = "matches";
   pageNumber = 1;
-  pageSize = 5;
+  pageSize = 8;
   pagination: Pagination | undefined;
+  loading = false;
 
   constructor(private membersService: MembersService) {}
 
@@ -21,20 +22,30 @@ export class ListsComponent implements OnInit {
     this.loadLikes();
   }
 
-  setPredicate(predicate: string) {
+  setPredicate(predicate: "matches" | "liked" | "likedBy") {
     if (this.predicate === predicate) return;
     this.predicate = predicate;
     this.pageNumber = 1;
     this.loadLikes();
   }
 
+  get heading(): string {
+    if (this.predicate === "matches") return "Matches mutuos";
+    return this.predicate === "liked" ? "Quienes me gustan" : "A quienes les gusto";
+  }
+
   loadLikes() {
+    this.loading = true;
     this.membersService
       .getLikes(this.predicate, this.pageNumber, this.pageSize)
       .subscribe({
         next: (response) => {
           this.members = response.result;
           this.pagination = response.pagination;
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
         },
       });
   }

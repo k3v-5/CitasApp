@@ -3,8 +3,10 @@ using System.Text;
 using API.Data;
 using API.DTOS;
 using API.Entities;
+using API.Extensions;
 using API.Interfaces;
 using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,14 +17,20 @@ namespace API.Controllers
         private readonly DataContext _context;
         private readonly iTokenService _tokenService;
         private readonly IMapper _mapper;
+        private readonly IPhotoService _photoService;
 
         private const string USER_PASSWORD_ERROR_MESSAGE = "Usuario o contraseña incorrectos";
 
-        public AccountController(DataContext context, iTokenService tokenService, IMapper mapper)
+        public AccountController(
+            DataContext context,
+            iTokenService tokenService,
+            IMapper mapper,
+            IPhotoService photoService)
         {
             _context = context;
             _tokenService = tokenService;
             _mapper = mapper;
+            _photoService = photoService;
         }
 
         [HttpPost("register")]
@@ -67,7 +75,6 @@ namespace API.Controllers
                 return Unauthorized(USER_PASSWORD_ERROR_MESSAGE);
 
             using var hmac = new HMACSHA512(user.PasswordSalt);
-
             var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(loginDto.Password));
 
             if (!CryptographicOperations.FixedTimeEquals(computedHash, user.PasswordHash))
@@ -81,6 +88,58 @@ namespace API.Controllers
                 KnownAs = user.KnownAs,
                 Gender = user.Gender
             };
+        }
+
+        [Authorize]
+        [HttpPost("change-password")]
+        public async Task<ActionResult> ChangePassword(ChangePasswordDto dto)
+        {
+            var userId = User.GetUserId();
+            var user = await _context.Users.FindAsync(userId);
+            if (user == null) return NotFound();
+
+            using var verifyHmac = new HMACSHA512(user.PasswordSalt);
+            var currentHash = verifyHmac.ComputeHash(Encoding.UTF8.GetBytes(dto.CurrentPassword));
+            if (!CryptographicOperations.FixedTimeEquals(currentHash, user.PasswordHash))
+                return BadRequest("La contraseña actual no es correcta");
+
+            using var newHmac = new HMACSHA512();
+            user.PasswordHash = newHmac.ComputeHash(Encoding.UTF8.GetBytes(dto.NewPassword));
+            user.PasswordSalt = newHmac.Key;
+
+            if (await _context.SaveChangesAsync() > 0) return NoContent();
+            return BadRequest("No se pudo actualizar la contraseña");
+        }
+
+        [Authorize]
+        [HttpDelete]
+        public async Task<ActionResult> DeleteAccount()
+        {
+            var userId = User.GetUserId();
+            var user = await _context.Users
+                .Include(u => u.Photos)
+                .FirstOrDefaultAsync(u => u.Id == userId);
+            if (user == null) return NotFound();
+
+            foreach (var photo in user.Photos.Where(p => !string.IsNullOrEmpty(p.PublicId)))
+            {
+                await _photoService.DeletePhotoAsync(photo.PublicId);
+            }
+
+            var messages = await _context.Messages
+                .Where(m => m.SenderId == userId || m.RecipientId == userId)
+                .ToListAsync();
+            _context.Messages.RemoveRange(messages);
+
+            var likes = await _context.Likes
+                .Where(l => l.SourceUserId == userId || l.TargetUserId == userId)
+                .ToListAsync();
+            _context.Likes.RemoveRange(likes);
+
+            _context.Users.Remove(user);
+
+            if (await _context.SaveChangesAsync() > 0) return NoContent();
+            return BadRequest("No se pudo eliminar la cuenta");
         }
 
         private async Task<bool> UserExists(string username)

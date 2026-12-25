@@ -19,6 +19,7 @@
     "@angular/platform-browser": "^16.2.12",
     "@angular/platform-browser-dynamic": "^16.2.12",
     "@angular/router": "^16.2.12",
+    "@microsoft/signalr": "^8.0.29",
     "ng-gallery": "^11.0.0",
     "ng2-file-upload": "^5.0.0",
     "ngx-spinner": "^16.0.2",

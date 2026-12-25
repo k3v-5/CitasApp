@@ -1,6 +1,6 @@
+using API.DTOs;
 using API.Entities;
 using API.Helpers;
-using API.DTOs;
 
 namespace API.Interfaces;
 
@@ -11,5 +11,6 @@ public interface IMessageRepository
     Task<Message> GetMessageAsync(int id);
     Task<PagedList<MessageDto>> GetMessagesForUserAsync(MessageParams messageParams);
     Task<IEnumerable<MessageDto>> GetMessageThreadAsync(string currentUserName, string recipientUserName);
+    Task<int> GetUnreadCountAsync(string username);
     Task<bool> SaveAllAsync();
 }

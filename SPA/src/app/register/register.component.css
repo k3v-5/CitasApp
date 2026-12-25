@@ -5,11 +5,11 @@
 }
 
 .reg-header {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .reg-header h2 {
-  font-size: 21px;
+  font-size: 19px;
   color: var(--text);
 }
 
@@ -66,11 +66,21 @@
   font-size: 13px;
 }
 
+.reg-form ::ng-deep .field {
+  margin-bottom: 9px;
+  gap: 4px;
+}
+
+.reg-form ::ng-deep .input {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
 .reg-actions {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 @media (max-width: 520px) {

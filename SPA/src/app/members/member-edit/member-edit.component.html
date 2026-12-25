@@ -6,7 +6,7 @@
         Mi cuenta
       </span>
       <h1 class="page-title">Tu perfil</h1>
-      <p class="page-subtitle">Actualiza tu información y administra tus fotografías.</p>
+      <p class="page-subtitle">Actualiza tu información, tus fotografías y la seguridad de tu cuenta.</p>
     </div>
 
     <div class="alert-banner warning" *ngIf="editForm.dirty">
@@ -76,6 +76,14 @@
         >
           Editar fotos
         </button>
+        <button
+          type="button"
+          class="dc-tab"
+          [class.active]="activeTab === 'seguridad'"
+          (click)="activeTab = 'seguridad'"
+        >
+          Seguridad
+        </button>
       </nav>
 
       <div class="dc-tab-body" [hidden]="activeTab !== 'perfil'">
@@ -88,6 +96,7 @@
               [(ngModel)]="member.introduction"
               name="introduction"
               rows="4"
+              maxlength="1000"
               placeholder="Cuéntale a los demás sobre ti..."
             ></textarea>
           </div>
@@ -99,21 +108,44 @@
               class="textarea"
               [(ngModel)]="member.lookingFor"
               name="lookingFor"
-              rows="4"
+              rows="3"
+              maxlength="1000"
               placeholder="¿Qué tipo de conexión te gustaría encontrar?"
             ></textarea>
           </div>
 
           <div class="field">
-            <label class="field-label" for="interests">Intereses</label>
-            <textarea
-              id="interests"
-              class="textarea"
-              [(ngModel)]="member.interests"
-              name="interests"
-              rows="3"
-              placeholder="Café, música, senderismo, fotografía..."
-            ></textarea>
+            <label class="field-label" for="newInterestInput">Intereses</label>
+            <div class="chip-editor">
+              <div class="chip-list" *ngIf="interestTags.length > 0">
+                <span class="chip chip-violet chip-removable" *ngFor="let tag of interestTags">
+                  {{ tag }}
+                  <button
+                    type="button"
+                    class="chip-x"
+                    (click)="removeInterest(tag)"
+                    [attr.aria-label]="'Quitar ' + tag"
+                  >
+                    &times;
+                  </button>
+                </span>
+              </div>
+              <div class="chip-input-row">
+                <input
+                  id="newInterestInput"
+                  type="text"
+                  name="newInterest"
+                  [(ngModel)]="newInterest"
+                  (keydown.enter)="$event.preventDefault(); addInterest()"
+                  class="input"
+                  placeholder="Añade un interés (ej. Café, Cine) y presiona Enter"
+                />
+                <button type="button" class="btn btn-outline btn-sm" (click)="addInterest()">
+                  Añadir
+                </button>
+              </div>
+            </div>
+            <input type="hidden" name="interests" [(ngModel)]="member.interests" />
           </div>
 
           <div class="loc-grid">
@@ -122,6 +154,7 @@
               <input
                 id="city"
                 type="text"
+                maxlength="80"
                 [(ngModel)]="member.city"
                 name="city"
                 class="input"
@@ -132,6 +165,7 @@
               <input
                 id="country"
                 type="text"
+                maxlength="80"
                 [(ngModel)]="member.country"
                 name="country"
                 class="input"
@@ -144,6 +178,81 @@
       <div class="dc-tab-body" *ngIf="activeTab === 'fotos'">
         <app-photo-editor [member]="member"></app-photo-editor>
       </div>
+
+      <div class="dc-tab-body security-tab" *ngIf="activeTab === 'seguridad'">
+        <form class="security-section" (ngSubmit)="changePassword()" autocomplete="off">
+          <h3>Cambiar contraseña</h3>
+          <p class="security-desc">Usa al menos 8 caracteres para mantener tu cuenta segura.</p>
+
+          <div class="field">
+            <label class="field-label" for="currentPw">Contraseña actual</label>
+            <input
+              id="currentPw"
+              name="currentPw"
+              type="password"
+              [(ngModel)]="pwModel.currentPassword"
+              class="input"
+              required
+            />
+          </div>
+
+          <div class="loc-grid">
+            <div class="field">
+              <label class="field-label" for="newPw">Nueva contraseña</label>
+              <input
+                id="newPw"
+                name="newPw"
+                type="password"
+                [(ngModel)]="pwModel.newPassword"
+                class="input"
+                minlength="8"
+                required
+              />
+            </div>
+            <div class="field">
+              <label class="field-label" for="confirmPw">Confirmar contraseña</label>
+              <input
+                id="confirmPw"
+                name="confirmPw"
+                type="password"
+                [(ngModel)]="pwModel.confirmPassword"
+                class="input"
+                minlength="8"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <button type="submit" class="btn btn-primary btn-sm">
+              Actualizar contraseña
+            </button>
+          </div>
+        </form>
+
+        <div class="security-section danger-zone">
+          <h3>Zona de peligro</h3>
+          <p class="security-desc">
+            Eliminar tu cuenta borrará de forma permanente tu perfil, fotos, likes y conversaciones.
+          </p>
+          <div>
+            <button type="button" class="btn btn-danger btn-sm" (click)="deleteDialogOpen = true">
+              Eliminar mi cuenta
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+
+  <app-confirm-dialog
+    [open]="deleteDialogOpen"
+    title="¿Eliminar tu cuenta permanentemente?"
+    message="Se borrará tu perfil, tus likes, mensajes y fotos. Esta acción no se puede deshacer."
+    confirmText="Sí, eliminar cuenta"
+    cancelText="Conservar cuenta"
+    [danger]="true"
+    (confirmed)="confirmDeleteAccount()"
+    (cancelled)="deleteDialogOpen = false"
+  ></app-confirm-dialog>
 </section>

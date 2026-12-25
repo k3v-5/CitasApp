@@ -1,8 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { Message } from "src/app/_models/message";
-import { TimeagoModule } from "ngx-timeago";
-import { Component, Input, OnInit, ViewChild } from "@angular/core";
+import {
+  AfterViewChecked,
+  Component,
+  ElementRef,
+  Input,
+  ViewChild,
+} from "@angular/core";
 import { FormsModule, NgForm } from "@angular/forms";
+import { TimeagoModule } from "ngx-timeago";
 import { MessageService } from "src/app/_services/message.service";
 
 @Component({
@@ -12,25 +17,38 @@ import { MessageService } from "src/app/_services/message.service";
   styleUrls: ["./member-messages.component.css"],
   imports: [CommonModule, TimeagoModule, FormsModule],
 })
-export class MemberMessagesComponent implements OnInit {
+export class MemberMessagesComponent implements AfterViewChecked {
   @ViewChild("messageForm") messageForm?: NgForm;
+  @ViewChild("scrollBox") scrollBox?: ElementRef<HTMLDivElement>;
   @Input() username?: string;
-  @Input() messages: Message[] = [];
   messageContent = "";
+  sending = false;
+  private lastCount = 0;
 
-  constructor(private messageService: MessageService) {}
+  constructor(public messageService: MessageService) {}
 
-  ngOnInit(): void {}
+  ngAfterViewChecked(): void {
+    const el = this.scrollBox?.nativeElement;
+    if (!el) return;
+    const count = el.querySelectorAll(".chat-row").length;
+    if (count !== this.lastCount) {
+      this.lastCount = count;
+      el.scrollTop = el.scrollHeight;
+    }
+  }
 
-  sendMessage(): void {
-    if (!this.username || !this.messageContent?.trim()) return;
-    this.messageService
-      .sendMessage(this.username, this.messageContent.trim())
-      .subscribe({
-        next: (message) => {
-          this.messages.push(message);
-          this.messageForm?.reset();
-        },
-      });
+  async sendMessage(): Promise<void> {
+    if (!this.username || !this.messageContent?.trim() || this.sending) return;
+    this.sending = true;
+    try {
+      await this.messageService.sendMessage(
+        this.username,
+        this.messageContent.trim()
+      );
+      this.messageForm?.reset();
+      this.messageContent = "";
+    } finally {
+      this.sending = false;
+    }
   }
 }

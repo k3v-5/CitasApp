@@ -11,9 +11,9 @@ namespace API.Data;
 public class MessageRepository : IMessageRepository
 {
     private readonly DataContext _context;
-      private readonly IMapper _mapper;
+    private readonly IMapper _mapper;
 
-     public MessageRepository(DataContext context, IMapper mapper)
+    public MessageRepository(DataContext context, IMapper mapper)
     {
         _context = context;
         _mapper = mapper;
@@ -34,8 +34,20 @@ public class MessageRepository : IMessageRepository
         return await _context.Messages.FindAsync(id);
     }
 
-  public async Task<PagedList<MessageDto>> GetMessagesForUserAsync(MessageParams mp)    {
- var query = _context.Messages
+    public async Task<int> GetUnreadCountAsync(string username)
+    {
+        if (string.IsNullOrWhiteSpace(username)) return 0;
+        var normalized = username.Trim().ToLower();
+        return await _context.Messages
+            .CountAsync(m =>
+                m.RecipientUsername.ToLower() == normalized &&
+                !m.RecipientDeleted &&
+                m.DateRead == null);
+    }
+
+    public async Task<PagedList<MessageDto>> GetMessagesForUserAsync(MessageParams mp)
+    {
+        var query = _context.Messages
             .OrderByDescending(m => m.MessageSent)
             .AsQueryable();
 
@@ -52,7 +64,8 @@ public class MessageRepository : IMessageRepository
         var messages = query.ProjectTo<MessageDto>(_mapper.ConfigurationProvider);
 
         return await PagedList<MessageDto>
-            .CreateAsync(messages, mp.PageNumber, mp.PageSize);    }
+            .CreateAsync(messages, mp.PageNumber, mp.PageSize);
+    }
 
     public async Task<IEnumerable<MessageDto>> GetMessageThreadAsync(string currentUserName, string recipientUserName)
     {
@@ -83,7 +96,8 @@ public class MessageRepository : IMessageRepository
             await _context.SaveChangesAsync();
         }
 
-        return _mapper.Map<IEnumerable<MessageDto>>(messages);    }
+        return _mapper.Map<IEnumerable<MessageDto>>(messages);
+    }
 
     public async Task<bool> SaveAllAsync()
     {

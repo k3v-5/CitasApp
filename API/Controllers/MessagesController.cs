@@ -80,6 +80,13 @@ public class MessagesController : BaseApiController
 
         return messages;
     }
+    [HttpGet("unread-count")]
+    public async Task<ActionResult<object>> GetUnreadCount()
+    {
+        var count = await _messageRepository.GetUnreadCountAsync(User.GetUsername());
+        return Ok(new { count });
+    }
+
     [HttpGet("thread/{username}")]
     public async Task<ActionResult<IEnumerable<MessageDto>>> GetMessageThread(string username)
     {

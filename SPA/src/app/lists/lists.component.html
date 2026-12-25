@@ -5,9 +5,7 @@
         <span class="status-dot heart"></span>
         Mis likes
       </span>
-      <h1 class="page-title">
-        {{ predicate === "liked" ? "Quienes me gustan" : "A quienes les gusto" }}
-      </h1>
+      <h1 class="page-title">{{ heading }}</h1>
       <p class="page-subtitle tabular" *ngIf="pagination">
         {{ pagination.totalItems }} {{ pagination.totalItems === 1 ? "perfil" : "perfiles" }} en esta lista
       </p>
@@ -17,10 +15,18 @@
       <button
         type="button"
         class="segmented-btn"
+        [class.active]="predicate === 'matches'"
+        (click)="setPredicate('matches')"
+      >
+        Matches
+      </button>
+      <button
+        type="button"
+        class="segmented-btn"
         [class.active]="predicate === 'liked'"
         (click)="setPredicate('liked')"
       >
-        Quienes me gustan
+        Me gustan
       </button>
       <button
         type="button"
@@ -28,16 +34,16 @@
         [class.active]="predicate === 'likedBy'"
         (click)="setPredicate('likedBy')"
       >
-        A quienes les gusto
+        Les gusto
       </button>
     </div>
   </div>
 
-  <div class="members-grid" *ngIf="members && members.length > 0">
+  <div class="members-grid" *ngIf="!loading && members && members.length > 0">
     <app-member-card *ngFor="let member of members" [member]="member"></app-member-card>
   </div>
 
-  <div class="empty-state" *ngIf="!members || members.length === 0">
+  <div class="empty-state" *ngIf="!loading && (!members || members.length === 0)">
     <div class="empty-state-icon">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M12 20s-7-4.5-9-9a5.2 5.2 0 0 1 9-5 5.2 5.2 0 0 1 9 5c-2 4.5-9 9-9 9z"/>
@@ -46,15 +52,17 @@
     <h3>Lista vacía por ahora</h3>
     <p>
       {{
-        predicate === "liked"
-          ? "Explora perfiles y dale Me gusta a alguien para guardarlo aquí."
-          : "Cuando alguien te dé Me gusta, aparecerá en esta vista."
+        predicate === "matches"
+          ? "Cuando ambos se den Me gusta, aparecerán aquí como match mutuo."
+          : predicate === "liked"
+            ? "Explora perfiles y dale Me gusta a alguien para guardarlo aquí."
+            : "Cuando alguien te dé Me gusta, aparecerá en esta vista."
       }}
     </p>
     <a routerLink="/members" class="btn btn-primary btn-sm">Ir a Descubrir</a>
   </div>
 
-  <div class="pager-wrap" *ngIf="pagination && members && members.length > 0">
+  <div class="pager-wrap" *ngIf="!loading && pagination && members && members.length > 0">
     <app-pagination
       [totalItems]="pagination.totalItems"
       [itemsPerPage]="pagination.itemsPerPage"

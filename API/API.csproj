@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>citasapp-api-8e7b5a14-6c9f-4b2a-9a3d-2c6f1d4e9b10</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
