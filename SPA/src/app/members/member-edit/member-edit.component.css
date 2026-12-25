@@ -1,6 +1,6 @@
 .edit-grid {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 310px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -8,11 +8,11 @@
 .profile-summary {
   overflow: hidden;
   position: sticky;
-  top: 88px;
+  top: 84px;
 }
 
 .summary-photo-wrap {
-  aspect-ratio: 4 / 4.2;
+  height: 270px;
   background: var(--bg-subtle);
   overflow: hidden;
 }
@@ -21,13 +21,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
 }
 
 .summary-body {
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .summary-head {
@@ -45,30 +46,33 @@
 .meta-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 12px 0;
+  gap: 8px;
+  padding: 10px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
 .meta-row {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
 }
 
 .meta-label {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--muted);
+  flex-shrink: 0;
 }
 
 .meta-val {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  text-align: right;
 }
 
 .edit-main {
@@ -79,6 +83,75 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+/* Interactive interest chips */
+.chip-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-removable {
+  padding-right: 6px;
+}
+
+.chip-x {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  opacity: 0.8;
+}
+
+.chip-x:hover {
+  opacity: 1;
+}
+
+.chip-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Security tab */
+.security-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.security-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.security-section h3 {
+  font-size: 17px;
+  color: var(--text);
+}
+
+.security-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.danger-zone {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(255, 77, 109, 0.35);
+  background: var(--danger-soft);
 }
 
 @media (max-width: 920px) {

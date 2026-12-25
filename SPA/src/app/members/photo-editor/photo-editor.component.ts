@@ -4,9 +4,10 @@ import { FileUploader } from "ng2-file-upload";
 import { environment } from "src/environments/environment";
 import { User } from "src/app/_models/user";
 import { AccountService } from "src/app/_services/account.service";
-import { switchMap, take } from "rxjs";
+import { take } from "rxjs";
 import { MembersService } from "src/app/_services/members.service";
 import { Photo } from "src/app/_models/photo";
+import { ToastrService } from "ngx-toastr";
 
 @Component({
   selector: "app-photo-editor",
@@ -19,10 +20,12 @@ export class PhotoEditorComponent implements OnInit {
   hasBaseDropZoneOver = false;
   baseUrl = environment.apiUrl;
   user: User | undefined;
+  pendingDeleteId: number | null = null;
 
   constructor(
     private accountService: AccountService,
-    private membersService: MembersService
+    private membersService: MembersService,
+    private toastr: ToastrService
   ) {
     this.accountService.currentUser$.pipe(take(1)).subscribe({
       next: (user) => {
@@ -30,9 +33,11 @@ export class PhotoEditorComponent implements OnInit {
       },
     });
   }
+
   ngOnInit(): void {
     this.initializeUploader();
   }
+
   fileOverBase(e: any) {
     this.hasBaseDropZoneOver = e;
   }
@@ -48,18 +53,27 @@ export class PhotoEditorComponent implements OnInit {
             if (p.isMain) p.isMain = false;
             if (p.id === photo.id) p.isMain = true;
           });
+          this.toastr.success("Foto principal actualizada");
         }
       },
     });
   }
-  deletePhoto(photoId: number) {
-    this.membersService.deletePhoto(photoId).subscribe({
+
+  askDeletePhoto(photoId: number) {
+    this.pendingDeleteId = photoId;
+  }
+
+  confirmDeletePhoto() {
+    const id = this.pendingDeleteId;
+    this.pendingDeleteId = null;
+    if (id === null) return;
+
+    this.membersService.deletePhoto(id).subscribe({
       next: () => {
         if (this.member) {
-          this.member.photos = this.member.photos.filter(
-            (p) => p.id !== photoId
-          );
+          this.member.photos = this.member.photos.filter((p) => p.id !== id);
         }
+        this.toastr.info("Foto eliminada");
       },
     });
   }
@@ -79,7 +93,7 @@ export class PhotoEditorComponent implements OnInit {
       file.withCredentials = false;
     };
 
-    this.uploader.onSuccessItem = (item, response, status, headers) => {
+    this.uploader.onSuccessItem = (_item, response) => {
       if (response) {
         const photo = JSON.parse(response);
         this.member?.photos.push(photo);
@@ -88,7 +102,12 @@ export class PhotoEditorComponent implements OnInit {
           this.member.photoUrl = photo.url;
           this.accountService.setCurrentUser(this.user);
         }
+        this.toastr.success("Foto subida correctamente");
       }
+    };
+
+    this.uploader.onErrorItem = (_item, response) => {
+      this.toastr.error(response || "No se pudo subir la foto");
     };
   }
 }

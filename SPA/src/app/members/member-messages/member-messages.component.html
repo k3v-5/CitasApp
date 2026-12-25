@@ -1,48 +1,50 @@
 <div class="chat-panel">
-  <div class="chat-stream">
-    <div class="chat-empty" *ngIf="messages.length === 0">
-      <div class="empty-state-icon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
-      </div>
-      <p>Aún no tienes mensajes. ¡Rompe el hielo con un saludo!</p>
-    </div>
-
-    <ul class="chat-list" *ngIf="messages.length > 0">
-      <li
-        *ngFor="let message of messages"
-        class="chat-row"
-        [class.outgoing]="message.senderUsername.toLowerCase() !== username?.toLowerCase()"
-      >
-        <img
-          class="chat-avatar"
-          [src]="message.senderPhotoUrl || './assets/user.png'"
-          [alt]="message.senderUsername"
-        />
-
-        <div class="chat-bubble-wrap">
-          <div class="chat-bubble">
-            {{ message.content }}
-          </div>
-          <div class="chat-meta">
-            <span>{{ message.messageSent + "Z" | timeago }}</span>
-            <span
-              class="meta-unread"
-              *ngIf="!message.dateRead && message.senderUsername.toLowerCase() !== username?.toLowerCase()"
-            >
-              · Sin leer
-            </span>
-            <span
-              class="meta-read"
-              *ngIf="message.dateRead && message.senderUsername.toLowerCase() !== username?.toLowerCase()"
-            >
-              · Leído {{ message.dateRead + "Z" | timeago }}
-            </span>
-          </div>
+  <div class="chat-stream" #scrollBox>
+    <ng-container *ngIf="messageService.messageThread$ | async as messages">
+      <div class="chat-empty" *ngIf="messages.length === 0">
+        <div class="empty-state-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
         </div>
-      </li>
-    </ul>
+        <p>Aún no tienes mensajes. ¡Rompe el hielo con un saludo!</p>
+      </div>
+
+      <ul class="chat-list" *ngIf="messages.length > 0">
+        <li
+          *ngFor="let message of messages"
+          class="chat-row"
+          [class.outgoing]="message.senderUsername.toLowerCase() !== username?.toLowerCase()"
+        >
+          <img
+            class="chat-avatar"
+            [src]="message.senderPhotoUrl || './assets/user.png'"
+            [alt]="message.senderUsername"
+          />
+
+          <div class="chat-bubble-wrap">
+            <div class="chat-bubble">
+              {{ message.content }}
+            </div>
+            <div class="chat-meta">
+              <span>{{ message.messageSent + "Z" | timeago }}</span>
+              <span
+                class="meta-unread"
+                *ngIf="!message.dateRead && message.senderUsername.toLowerCase() !== username?.toLowerCase()"
+              >
+                · Sin leer
+              </span>
+              <span
+                class="meta-read"
+                *ngIf="message.dateRead && message.senderUsername.toLowerCase() !== username?.toLowerCase()"
+              >
+                · Leído {{ message.dateRead + "Z" | timeago }}
+              </span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </ng-container>
   </div>
 
   <form
@@ -54,17 +56,18 @@
     <input
       name="messageContent"
       required
+      maxlength="1000"
       [(ngModel)]="messageContent"
       type="text"
       class="input composer-input"
       placeholder="Escribe un mensaje privado..."
     />
     <button
-      [disabled]="!messageForm.valid || !messageContent.trim()"
+      [disabled]="!messageForm.valid || !messageContent.trim() || sending"
       class="btn btn-primary"
       type="submit"
     >
-      Enviar
+      {{ sending ? "Enviando…" : "Enviar" }}
     </button>
   </form>
 </div>

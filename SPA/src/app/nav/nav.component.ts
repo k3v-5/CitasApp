@@ -1,5 +1,6 @@
 import { Component, ElementRef, HostListener } from "@angular/core";
 import { AccountService } from "../_services/account.service";
+import { PresenceService } from "../_services/presence.service";
 import { Router } from "@angular/router";
 
 @Component({
@@ -14,6 +15,7 @@ export class NavComponent {
 
   constructor(
     public accountService: AccountService,
+    public presenceService: PresenceService,
     private router: Router,
     private elRef: ElementRef
   ) {}
@@ -23,6 +25,12 @@ export class NavComponent {
     if (!this.elRef.nativeElement.contains(event.target)) {
       this.menuOpen = false;
     }
+  }
+
+  @HostListener("document:keydown.escape")
+  onEscape(): void {
+    this.menuOpen = false;
+    this.loginModalOpen = false;
   }
 
   login(): void {

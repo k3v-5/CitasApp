@@ -1,7 +1,9 @@
 import { Component, OnInit } from "@angular/core";
+import { ToastrService } from "ngx-toastr";
 import { Message } from "../_models/message";
 import { Pagination } from "../_models/pagination";
 import { MessageService } from "../_services/message.service";
+import { PresenceService } from "../_services/presence.service";
 
 @Component({
   selector: "app-messages",
@@ -13,10 +15,15 @@ export class MessagesComponent implements OnInit {
   pagination?: Pagination;
   container: "Unread" | "Inbox" | "Outbox" = "Unread";
   pageNumber = 1;
-  pageSize = 5;
+  pageSize = 8;
   loading = false;
+  pendingDeleteId: number | null = null;
 
-  constructor(private messageService: MessageService) {}
+  constructor(
+    private messageService: MessageService,
+    private presenceService: PresenceService,
+    private toastr: ToastrService
+  ) {}
 
   ngOnInit(): void {
     this.loadMessages();
@@ -38,6 +45,7 @@ export class MessagesComponent implements OnInit {
           this.messages = response.result;
           this.pagination = response.pagination;
           this.loading = false;
+          this.presenceService.refreshUnreadCount();
         },
         error: () => {
           this.loading = false;
@@ -45,7 +53,15 @@ export class MessagesComponent implements OnInit {
       });
   }
 
-  deleteMessage(id: number) {
+  askDeleteMessage(id: number) {
+    this.pendingDeleteId = id;
+  }
+
+  confirmDeleteMessage() {
+    const id = this.pendingDeleteId;
+    this.pendingDeleteId = null;
+    if (id === null) return;
+
     this.messageService.deleteMessage(id).subscribe({
       next: () => {
         if (!this.messages) return;
@@ -53,6 +69,8 @@ export class MessagesComponent implements OnInit {
         if (index !== -1) {
           this.messages.splice(index, 1);
         }
+        this.presenceService.refreshUnreadCount();
+        this.toastr.info("Mensaje eliminado");
       },
     });
   }

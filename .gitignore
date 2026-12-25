@@ -235,6 +235,9 @@ ClientBin/
 *~
 *.dbmdl
 *.dbproj.schemaview
+*.db-shm
+*.db-wal
+appsettings.Local.json
 *.jfm
 *.pfx
 *.publishsettings

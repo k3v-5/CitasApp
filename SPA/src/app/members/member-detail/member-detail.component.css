@@ -1,23 +1,23 @@
 .detail-back {
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .detail-grid {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 312px minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
 }
 
 .profile-card {
   overflow: hidden;
   position: sticky;
-  top: 88px;
+  top: 84px;
 }
 
 .profile-photo-wrap {
   position: relative;
-  aspect-ratio: 4 / 4.3;
+  height: 280px;
   background: var(--bg-subtle);
   overflow: hidden;
 }
@@ -26,20 +26,44 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
+}
+
+.online-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 9, 20, 0.88);
+  border: 1px solid rgba(34, 245, 168, 0.45);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
 }
 
 .photo-chip {
   position: absolute;
-  bottom: 12px;
-  left: 12px;
+  bottom: 10px;
+  left: 10px;
   background: rgba(16, 20, 42, 0.92);
 }
 
 .profile-info {
-  padding: 20px;
+  padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .profile-heading {
@@ -50,43 +74,46 @@
 }
 
 .profile-heading h1 {
-  font-size: 24px;
+  font-size: 22px;
   color: var(--text);
 }
 
-.meta-list {
+.meta-grid {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 12px;
+  gap: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
 }
 
 .meta-row {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
 }
 
 .meta-label {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--muted);
+  flex-shrink: 0;
 }
 
 .meta-val {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
+  text-align: right;
 }
 
 .profile-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  padding-top: 6px;
+  padding-top: 4px;
 }
 
 .detail-main {
@@ -94,15 +121,15 @@
 }
 
 .bio-block + .bio-block {
-  margin-top: 22px;
-  padding-top: 22px;
+  margin-top: 20px;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
 }
 
 .bio-block h3 {
-  font-size: 13px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   color: var(--violet-text);
   margin-bottom: 8px;
 }
@@ -110,8 +137,14 @@
 .bio-block p {
   font-size: 15px;
   color: var(--text-soft);
-  line-height: 1.72;
+  line-height: 1.68;
   white-space: pre-line;
+}
+
+.interest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .messages-tab-body {
@@ -125,5 +158,9 @@
 
   .profile-card {
     position: static;
+  }
+
+  .profile-photo-wrap {
+    height: 320px;
   }
 }

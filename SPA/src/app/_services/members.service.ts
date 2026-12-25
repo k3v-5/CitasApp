@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import { Member } from "../_models/member";
-import { Observable, map, of } from "rxjs";
+import { BehaviorSubject, Observable, map, of, tap } from "rxjs";
 import { PaginatedResult } from "../_models/pagination";
 import { UserParams } from "../_models/UserParams";
 import { AccountService } from "./account.service";
@@ -19,6 +19,9 @@ export class MembersService {
   user: User | undefined;
   userParams: UserParams | undefined;
 
+  private likedUsernamesSource = new BehaviorSubject<Set<string>>(new Set());
+  likedUsernames$ = this.likedUsernamesSource.asObservable();
+
   constructor(
     private http: HttpClient,
     private accountService: AccountService
@@ -30,6 +33,7 @@ export class MembersService {
             this.memberCache.clear();
             this.members = [];
             this.userParams = new UserParams(user);
+            this.loadLikedIds();
           }
           this.user = user;
         } else {
@@ -37,9 +41,22 @@ export class MembersService {
           this.userParams = undefined;
           this.memberCache.clear();
           this.members = [];
+          this.likedUsernamesSource.next(new Set());
         }
       },
     });
+  }
+
+  loadLikedIds() {
+    this.http.get<string[]>(this.baseUrl + "likes/ids").subscribe({
+      next: (ids) =>
+        this.likedUsernamesSource.next(new Set(ids.map((u) => u.toLowerCase()))),
+      error: () => {},
+    });
+  }
+
+  isLiked(username: string): boolean {
+    return this.likedUsernamesSource.value.has(username.toLowerCase());
   }
 
   getUserParams() {
@@ -61,6 +78,7 @@ export class MembersService {
   private buildCacheKey(userParams: UserParams): string {
     return [
       userParams.gender,
+      (userParams.search || "").trim().toLowerCase(),
       userParams.minAge,
       userParams.maxAge,
       userParams.pageNumber,
@@ -72,8 +90,8 @@ export class MembersService {
   getMembers(userParams: UserParams): Observable<PaginatedResult<Member[]>> {
     const key = this.buildCacheKey(userParams);
     const response = this.memberCache.get(key);
-
     if (response) return of(response);
+
     let params = getPaginationHeaders(
       userParams.pageNumber,
       userParams.pageSize
@@ -83,6 +101,9 @@ export class MembersService {
     params = params.append("maxAge", userParams.maxAge);
     params = params.append("gender", userParams.gender);
     params = params.append("orderBy", userParams.orderBy);
+    if (userParams.search?.trim()) {
+      params = params.append("search", userParams.search.trim());
+    }
 
     return getPaginatedResult<Member[]>(
       this.baseUrl + "users",
@@ -139,8 +160,26 @@ export class MembersService {
     );
   }
 
-  addLike(username: string): Observable<Object> {
-    return this.http.post(this.baseUrl + "likes/" + username, {});
+  addLike(username: string): Observable<{ isMatch: boolean }> {
+    return this.http
+      .post<{ isMatch: boolean }>(this.baseUrl + "likes/" + username, {})
+      .pipe(
+        tap(() => {
+          const next = new Set(this.likedUsernamesSource.value);
+          next.add(username.toLowerCase());
+          this.likedUsernamesSource.next(next);
+        })
+      );
+  }
+
+  removeLike(username: string): Observable<void> {
+    return this.http.delete<void>(this.baseUrl + "likes/" + username).pipe(
+      tap(() => {
+        const next = new Set(this.likedUsernamesSource.value);
+        next.delete(username.toLowerCase());
+        this.likedUsernamesSource.next(next);
+      })
+    );
   }
 
   getLikes(
@@ -149,7 +188,6 @@ export class MembersService {
     pageSize: number
   ): Observable<PaginatedResult<Member[]>> {
     let params = getPaginationHeaders(pageNumber, pageSize);
-
     params = params.append("predicate", predicate);
 
     return getPaginatedResult<Member[]>(

@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, Injector } from "@angular/core";
 import {
   HttpRequest,
   HttpHandler,
@@ -9,10 +9,15 @@ import {
 import { Observable, catchError } from "rxjs";
 import { ToastrService } from "ngx-toastr";
 import { NavigationExtras, Router } from "@angular/router";
+import { AccountService } from "../_services/account.service";
 
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
-  constructor(private router: Router, private toastr: ToastrService) {}
+  constructor(
+    private router: Router,
+    private toastr: ToastrService,
+    private injector: Injector
+  ) {}
 
   intercept(
     request: HttpRequest<unknown>,
@@ -45,23 +50,31 @@ export class ErrorInterceptor implements HttpInterceptor {
                 this.toastr.error(msg, "Revisa tu solicitud");
               }
               break;
-            case 401:
+            case 401: {
+              const isLogin = request.url.toLowerCase().includes("account/login");
+              const isAuthDiagnostic = request.url.toLowerCase().includes("buggy/auth");
               this.toastr.error(
                 typeof error.error === "string"
                   ? error.error
                   : "Inicia sesión para continuar.",
                 "Acceso requerido"
               );
+              if (!isLogin && !isAuthDiagnostic && localStorage.getItem("user")) {
+                this.injector.get(AccountService).logout();
+                this.router.navigate(["/"], { queryParams: { modo: "login" } });
+              }
               break;
+            }
             case 404:
               this.router.navigateByUrl("/not-found");
               break;
-            case 500:
+            case 500: {
               const navigationExtras: NavigationExtras = {
                 state: { error: error.error },
               };
               this.router.navigateByUrl("/server-error", navigationExtras);
               break;
+            }
             default:
               this.toastr.error(
                 "Algo inesperado ocurrió. Inténtalo de nuevo en un momento.",

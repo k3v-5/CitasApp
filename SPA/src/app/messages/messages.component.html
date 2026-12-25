@@ -102,7 +102,7 @@
       <button
         type="button"
         class="btn btn-danger btn-sm btn-icon"
-        (click)="$event.stopPropagation(); deleteMessage(message.id)"
+        (click)="$event.stopPropagation(); askDeleteMessage(message.id)"
         title="Borrar mensaje"
       >
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -125,4 +125,15 @@
       (pageChanged)="pageChanged($event)"
     ></app-pagination>
   </div>
+
+  <app-confirm-dialog
+    [open]="pendingDeleteId !== null"
+    title="¿Eliminar mensaje?"
+    message="El mensaje se quitará de tu bandeja."
+    confirmText="Eliminar"
+    cancelText="Cancelar"
+    [danger]="true"
+    (confirmed)="confirmDeleteMessage()"
+    (cancelled)="pendingDeleteId = null"
+  ></app-confirm-dialog>
 </section>

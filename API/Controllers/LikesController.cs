@@ -1,10 +1,10 @@
 using API.DTOs;
 using API.Entities;
 using API.Extensions;
+using API.Helpers;
 using API.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using API.Helpers;
 
 namespace API.Controllers;
 
@@ -20,8 +20,15 @@ public class LikesController : BaseApiController
         _likesRepository = likesRepository;
     }
 
+    [HttpGet("ids")]
+    public async Task<ActionResult<IEnumerable<string>>> GetLikedUsernames()
+    {
+        var userId = User.GetUserId();
+        return Ok(await _likesRepository.GetLikedUsernamesAsync(userId));
+    }
+
     [HttpPost("{username}")]
-    public async Task<ActionResult> AddLike(string username) 
+    public async Task<ActionResult> AddLike(string username)
     {
         var sourceUserId = User.GetUserId();
         var likedUser = await _userRepository.GetUserByUsernameAsync(username);
@@ -34,7 +41,6 @@ public class LikesController : BaseApiController
             return BadRequest("No le puedes dar Like a tu usuario");
 
         var userLike = await _likesRepository.GetUserLikeAsync(sourceUserId, likedUser.Id);
-
         if (userLike != null) return BadRequest("Ya le has dado Like a este usuario");
 
         userLike = new UserLike
@@ -45,15 +51,37 @@ public class LikesController : BaseApiController
 
         sourceUser.LikedUsers.Add(userLike);
 
-        if (await _userRepository.SaveAllAsync()) return Ok();
+        var reciprocal = await _likesRepository.GetUserLikeAsync(likedUser.Id, sourceUserId);
+
+        if (await _userRepository.SaveAllAsync())
+        {
+            return Ok(new { isMatch = reciprocal != null });
+        }
 
         return BadRequest("Ha ocurrido un error");
     }
 
-    [HttpGet]
-  public async Task<ActionResult<PagedList<LikeDto>>> GetUserLikes([FromQuery]LikesParams lp)
+    [HttpDelete("{username}")]
+    public async Task<ActionResult> RemoveLike(string username)
     {
-          lp.UserId = User.GetUserId();
+        var sourceUserId = User.GetUserId();
+        var likedUser = await _userRepository.GetUserByUsernameAsync(username);
+        if (likedUser == null) return NotFound();
+
+        var existingLike = await _likesRepository.GetUserLikeAsync(sourceUserId, likedUser.Id);
+        if (existingLike == null) return NotFound("No habías dado Like a este usuario");
+
+        _likesRepository.RemoveLike(existingLike);
+
+        if (await _userRepository.SaveAllAsync()) return NoContent();
+
+        return BadRequest("No se pudo quitar el Like");
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<PagedList<LikeDto>>> GetUserLikes([FromQuery] LikesParams lp)
+    {
+        lp.UserId = User.GetUserId();
 
         var users = await _likesRepository.GetUserLikesAsync(lp);
 

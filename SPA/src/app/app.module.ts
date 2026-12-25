@@ -1,4 +1,6 @@
-import { NgModule } from "@angular/core";
+import { LOCALE_ID, NgModule } from "@angular/core";
+import { registerLocaleData } from "@angular/common";
+import localeEs from "@angular/common/locales/es";
 import { BrowserModule } from "@angular/platform-browser";
 import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 
@@ -25,6 +27,9 @@ import { PhotoEditorComponent } from "./members/photo-editor/photo-editor.compon
 import { TextInputComponent } from "./_forms/text-input/text-input.component";
 import { DatePickerComponent } from "./_forms/date-picker/date-picker.component";
 import { PaginationComponent } from "./_components/pagination/pagination.component";
+import { ConfirmDialogComponent } from "./_components/confirm-dialog/confirm-dialog.component";
+
+registerLocaleData(localeEs);
 
 @NgModule({
   declarations: [
@@ -53,8 +58,10 @@ import { PaginationComponent } from "./_components/pagination/pagination.compone
     ReactiveFormsModule,
     SharedModule,
     PaginationComponent,
+    ConfirmDialogComponent,
   ],
   providers: [
+    { provide: LOCALE_ID, useValue: "es" },
     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: JwtInterceptor, multi: true },
     { provide: HTTP_INTERCEPTORS, useClass: LoadingInterceptor, multi: true },

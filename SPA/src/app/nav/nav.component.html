@@ -18,7 +18,15 @@
     >
       <a class="dc-nav-link" routerLink="/members" routerLinkActive="active">Descubrir</a>
       <a class="dc-nav-link" routerLink="/lists" routerLinkActive="active">Mis likes</a>
-      <a class="dc-nav-link" routerLink="/messages" routerLinkActive="active">Mensajes</a>
+      <a class="dc-nav-link" routerLink="/messages" routerLinkActive="active">
+        Mensajes
+        <span
+          class="nav-badge tabular"
+          *ngIf="(presenceService.unreadCount$ | async) as count"
+        >
+          {{ count > 99 ? "99+" : count }}
+        </span>
+      </a>
       <a class="dc-nav-link" routerLink="/member/edit" routerLinkActive="active">Mi perfil</a>
     </nav>
 
@@ -86,11 +94,17 @@
     </svg>
     <span>Likes</span>
   </a>
-  <a class="dock-link" routerLink="/messages" routerLinkActive="active">
+  <a class="dock-link dock-link-msg" routerLink="/messages" routerLinkActive="active">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </svg>
     <span>Mensajes</span>
+    <span
+      class="dock-badge tabular"
+      *ngIf="(presenceService.unreadCount$ | async) as count"
+    >
+      {{ count > 9 ? "9+" : count }}
+    </span>
   </a>
   <a class="dock-link" routerLink="/member/edit" routerLinkActive="active">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

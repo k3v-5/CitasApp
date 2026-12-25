@@ -19,7 +19,7 @@
           type="button"
           class="btn btn-sm btn-danger btn-icon-sm"
           [disabled]="photo.isMain"
-          (click)="deletePhoto(photo.id)"
+          (click)="askDeletePhoto(photo.id)"
           title="Eliminar foto"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -113,4 +113,15 @@
       </div>
     </div>
   </div>
+
+  <app-confirm-dialog
+    [open]="pendingDeleteId !== null"
+    title="¿Eliminar fotografía?"
+    message="Esta foto se eliminará de tu perfil y de Cloudinary."
+    confirmText="Eliminar"
+    cancelText="Cancelar"
+    [danger]="true"
+    (confirmed)="confirmDeletePhoto()"
+    (cancelled)="pendingDeleteId = null"
+  ></app-confirm-dialog>
 </div>

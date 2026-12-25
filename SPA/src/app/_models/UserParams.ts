@@ -2,10 +2,11 @@ import { User } from "./user";
 
 export class UserParams {
   gender: string;
+  search = "";
   minAge = 18;
   maxAge = 100;
   pageNumber = 1;
-  pageSize = 5;
+  pageSize = 8;
   orderBy = "lastActive";
 
   constructor(user: User) {

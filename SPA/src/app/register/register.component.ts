@@ -43,7 +43,7 @@ export class RegisterComponent implements OnInit {
       country: ["", Validators.required],
       password: [
         "",
-        [Validators.required, Validators.minLength(4), Validators.maxLength(8)],
+        [Validators.required, Validators.minLength(8), Validators.maxLength(128)],
       ],
       confirmPassword: [
         "",

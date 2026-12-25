@@ -7,7 +7,7 @@
       </span>
       <h1 class="page-title">Personas cerca de ti</h1>
       <p class="page-subtitle tabular" *ngIf="pagination">
-        {{ pagination.totalItems }} perfiles disponibles según tus filtros
+        {{ pagination.totalItems }} {{ pagination.totalItems === 1 ? "perfil disponible" : "perfiles disponibles" }} según tus filtros
       </p>
     </div>
 
@@ -46,6 +46,18 @@
     (ngSubmit)="applyFilters()"
     autocomplete="off"
   >
+    <div class="filter-group filter-search">
+      <label class="filter-label" for="searchFilter">Buscar</label>
+      <input
+        id="searchFilter"
+        type="text"
+        class="input filter-input-text"
+        name="search"
+        [(ngModel)]="userParams.search"
+        placeholder="Ciudad, nombre o interés..."
+      />
+    </div>
+
     <div class="filter-group">
       <label class="filter-label" for="minAge">Edad desde</label>
       <input
@@ -94,11 +106,22 @@
     </div>
   </form>
 
-  <div class="members-grid" *ngIf="members.length > 0">
+  <!-- Loading Skeleton Grid -->
+  <div class="members-grid" *ngIf="loading">
+    <div class="skeleton-card surface-card" *ngFor="let item of skeletonItems">
+      <div class="skeleton-img shimmer"></div>
+      <div class="skeleton-body">
+        <div class="skeleton-line shimmer"></div>
+        <div class="skeleton-line short shimmer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="members-grid" *ngIf="!loading && members.length > 0">
     <app-member-card *ngFor="let member of members" [member]="member"></app-member-card>
   </div>
 
-  <div class="empty-state" *ngIf="members.length === 0">
+  <div class="empty-state" *ngIf="!loading && members.length === 0">
     <div class="empty-state-icon">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="7"/>
@@ -106,11 +129,11 @@
       </svg>
     </div>
     <h3>No encontramos perfiles con esos filtros</h3>
-    <p>Amplía el rango de edad o reinicia los filtros para seguir descubriendo personas.</p>
+    <p>Prueba otra palabra clave, amplía el rango de edad o reinicia los filtros.</p>
     <button type="button" class="btn btn-primary btn-sm" (click)="resetFilters()">Reiniciar filtros</button>
   </div>
 
-  <div class="pager-wrap" *ngIf="pagination && members.length > 0">
+  <div class="pager-wrap" *ngIf="!loading && pagination && members.length > 0">
     <app-pagination
       [totalItems]="pagination.totalItems"
       [itemsPerPage]="pagination.itemsPerPage"

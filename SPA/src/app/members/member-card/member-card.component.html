@@ -9,11 +9,21 @@
       <div class="mcard-vignette"></div>
     </a>
 
+    <span class="online-pill" *ngIf="isOnline">
+      <span class="online-dot"></span>
+      En línea
+    </span>
+
+    <span class="liked-badge" *ngIf="isLiked" title="Ya te gusta">
+      &#9829;
+    </span>
+
     <div class="mcard-actions">
       <button
         type="button"
         class="action-orb"
         [routerLink]="['/members', member.userName]"
+        [attr.aria-label]="'Ver perfil de ' + member.knownAs"
         title="Ver perfil"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -25,8 +35,10 @@
       <button
         type="button"
         class="action-orb orb-like"
-        (click)="addLike(member)"
-        title="Me gusta"
+        [class.is-liked]="isLiked"
+        (click)="toggleLike(member)"
+        [attr.aria-label]="isLiked ? 'Quitar like a ' + member.knownAs : 'Dar like a ' + member.knownAs"
+        [title]="isLiked ? 'Quitar me gusta' : 'Me gusta'"
       >
         <svg viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 21s-7.2-4.6-9.5-9.2C.9 8.5 3.1 4.8 6.8 4.8c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.7 0 5.9 3.7 4.3 7-2.3 4.6-9.5 9.2-9.5 9.2z"/>
@@ -38,6 +50,7 @@
         class="action-orb orb-msg"
         [routerLink]="['/members', member.userName]"
         [queryParams]="{ tab: 'Mensajes' }"
+        [attr.aria-label]="'Enviar mensaje a ' + member.knownAs"
         title="Enviar mensaje"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
