@@ -79,4 +79,17 @@ public class CoreTests
         Assert.False(stillOnline);
         Assert.True(nowOffline);
     }
+
+    [Fact]
+    public void MessageHub_GetGroupName_IsSymmetricAndCollisionFree()
+    {
+        var ab = MessageHub.GetGroupName("Misty", "Carroll");
+        var ba = MessageHub.GetGroupName("carroll", "misty");
+        Assert.Equal(ab, ba);
+
+        // Ensure hyphen/separator collisions cannot happen
+        var pair1 = MessageHub.GetGroupName("a-b", "c");
+        var pair2 = MessageHub.GetGroupName("a", "b-c");
+        Assert.NotEqual(pair1, pair2);
+    }
 }

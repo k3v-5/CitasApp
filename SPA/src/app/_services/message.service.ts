@@ -61,6 +61,19 @@ export class MessageService {
         },
       });
     });
+
+    this.hubConnection.on("MessagesMarkedRead", (readAt: string) => {
+      this.messageThread$.pipe(take(1)).subscribe({
+        next: (messages) => {
+          const updated = messages.map((m) =>
+            !m.dateRead && m.recipientUsername.toLowerCase() === otherUsername.toLowerCase()
+              ? { ...m, dateRead: readAt as unknown as Date }
+              : m
+          );
+          this.messageThreadSource.next(updated);
+        },
+      });
+    });
   }
 
   stopHubConnection() {

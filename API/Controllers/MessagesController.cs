@@ -50,7 +50,7 @@ public class MessagesController : BaseApiController
             Recipient = recipient,
             SenderUsername = sender.UserName,
             RecipientUsername = recipient.UserName,
-            Content = cm.Content
+            Content = cm.Content.Trim()
         };
 
         _messageRepository.AddMessage(message);

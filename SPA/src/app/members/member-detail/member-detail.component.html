@@ -42,7 +42,7 @@
           </div>
         </div>
 
-        <div class="profile-actions">
+        <div class="profile-actions" *ngIf="!isOwnProfile; else ownProfileAction">
           <button
             type="button"
             (click)="toggleLike(member)"
@@ -55,40 +55,54 @@
             Mensaje
           </button>
         </div>
+        <ng-template #ownProfileAction>
+          <a routerLink="/member/edit" class="btn btn-primary btn-block">
+            Editar mi perfil
+          </a>
+        </ng-template>
       </div>
     </aside>
 
     <!-- Main Tab Panel -->
     <div class="surface-card detail-main">
-      <nav class="dc-tabs" aria-label="Secciones del perfil">
+      <nav class="dc-tabs" role="tablist" aria-label="Secciones del perfil">
         <button
           type="button"
+          role="tab"
           class="dc-tab"
           [class.active]="activeTab === 'Acerca'"
+          [attr.aria-selected]="activeTab === 'Acerca'"
           (click)="selectTab('Acerca')"
         >
           Acerca de {{ member.knownAs }}
         </button>
         <button
           type="button"
+          role="tab"
           class="dc-tab"
           [class.active]="activeTab === 'Intereses'"
+          [attr.aria-selected]="activeTab === 'Intereses'"
           (click)="selectTab('Intereses')"
         >
           Intereses
         </button>
         <button
           type="button"
+          role="tab"
           class="dc-tab"
           [class.active]="activeTab === 'Fotografías'"
+          [attr.aria-selected]="activeTab === 'Fotografías'"
           (click)="selectTab('Fotografías')"
         >
           Fotografías
         </button>
         <button
+          *ngIf="!isOwnProfile"
           type="button"
+          role="tab"
           class="dc-tab"
           [class.active]="activeTab === 'Mensajes'"
+          [attr.aria-selected]="activeTab === 'Mensajes'"
           (click)="selectTab('Mensajes')"
         >
           Mensajes

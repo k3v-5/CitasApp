@@ -46,7 +46,18 @@ public class MessageHub : Hub
             throw new HubException("Falta el parámetro de usuario.");
         }
 
-        var groupName = GetGroupName(currentUser, otherUser);
+        if (string.Equals(currentUser, otherUser, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new HubException("No puedes iniciar un chat contigo mismo.");
+        }
+
+        var recipient = await _userRepository.GetUserByUsernameAsync(otherUser);
+        if (recipient == null)
+        {
+            throw new HubException("No se encontró el usuario.");
+        }
+
+        var groupName = GetGroupName(currentUser, recipient.UserName);
         await Groups.AddToGroupAsync(Context.ConnectionId, groupName);
 
         var currentKey = currentUser.ToLowerInvariant();
@@ -57,8 +68,9 @@ public class MessageHub : Hub
             users.Add(currentKey);
         }
 
-        var messages = await _messageRepository.GetMessageThreadAsync(currentUser, otherUser);
-        await Clients.Group(groupName).SendAsync("ReceiveMessageThread", messages);
+        var messages = (await _messageRepository.GetMessageThreadAsync(currentUser, recipient.UserName)).ToList();
+        await Clients.Caller.SendAsync("ReceiveMessageThread", messages);
+        await Clients.OthersInGroup(groupName).SendAsync("MessagesMarkedRead", DateTime.UtcNow);
     }
 
     public override async Task OnDisconnectedAsync(Exception exception)
@@ -91,7 +103,8 @@ public class MessageHub : Hub
             throw new HubException("Destinatario y contenido son requeridos.");
         }
 
-        if (createMessageDto.Content.Length > 1000)
+        var trimmedContent = createMessageDto.Content.Trim();
+        if (trimmedContent.Length > 1000)
         {
             throw new HubException("El mensaje no puede superar los 1000 caracteres.");
         }
@@ -115,7 +128,7 @@ public class MessageHub : Hub
             Recipient = recipient,
             SenderUsername = sender.UserName,
             RecipientUsername = recipient.UserName,
-            Content = createMessageDto.Content.Trim()
+            Content = trimmedContent
         };
 
         var groupName = GetGroupName(sender.UserName, recipient.UserName);
@@ -156,10 +169,12 @@ public class MessageHub : Hub
         }
     }
 
-    private static string GetGroupName(string caller, string other)
+    public static string GetGroupName(string caller, string other)
     {
         var a = caller.Trim().ToLowerInvariant();
         var b = other.Trim().ToLowerInvariant();
-        return string.CompareOrdinal(a, b) < 0 ? $"{a}-{b}" : $"{b}-{a}";
+        var left = string.CompareOrdinal(a, b) < 0 ? a : b;
+        var right = string.CompareOrdinal(a, b) < 0 ? b : a;
+        return $"{left.Length}_{left}|{right.Length}_{right}";
     }
 }

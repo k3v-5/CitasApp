@@ -11,5 +11,6 @@ public interface IUserRepository
     Task<AppUser> GetUserByUsernameAsync(string username);
     Task<IEnumerable<AppUser>> GetUsersAsync();
     Task<bool> SaveAllAsync();
+    bool HasChanges();
     void Update(AppUser user);
 }

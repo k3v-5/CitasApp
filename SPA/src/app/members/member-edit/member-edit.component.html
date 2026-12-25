@@ -59,27 +59,33 @@
 
     <!-- Tabs Card -->
     <div class="surface-card edit-main">
-      <nav class="dc-tabs">
+      <nav class="dc-tabs" role="tablist" aria-label="Configuración de tu perfil">
         <button
           type="button"
+          role="tab"
           class="dc-tab"
           [class.active]="activeTab === 'perfil'"
+          [attr.aria-selected]="activeTab === 'perfil'"
           (click)="activeTab = 'perfil'"
         >
           Acerca de {{ member.knownAs }}
         </button>
         <button
           type="button"
+          role="tab"
           class="dc-tab"
           [class.active]="activeTab === 'fotos'"
+          [attr.aria-selected]="activeTab === 'fotos'"
           (click)="activeTab = 'fotos'"
         >
           Editar fotos
         </button>
         <button
           type="button"
+          role="tab"
           class="dc-tab"
           [class.active]="activeTab === 'seguridad'"
+          [attr.aria-selected]="activeTab === 'seguridad'"
           (click)="activeTab = 'seguridad'"
         >
           Seguridad
@@ -223,8 +229,30 @@
             </div>
           </div>
 
+          <span
+            class="field-error"
+            *ngIf="pwModel.confirmPassword && pwModel.newPassword !== pwModel.confirmPassword"
+          >
+            Las contraseñas no coinciden.
+          </span>
+          <span
+            class="field-error"
+            *ngIf="pwModel.currentPassword && pwModel.newPassword && pwModel.currentPassword === pwModel.newPassword"
+          >
+            La nueva contraseña debe ser diferente a la actual.
+          </span>
+
           <div>
-            <button type="submit" class="btn btn-primary btn-sm">
+            <button
+              type="submit"
+              class="btn btn-primary btn-sm"
+              [disabled]="
+                !pwModel.currentPassword ||
+                pwModel.newPassword.length < 8 ||
+                pwModel.newPassword !== pwModel.confirmPassword ||
+                pwModel.newPassword === pwModel.currentPassword
+              "
+            >
               Actualizar contraseña
             </button>
           </div>

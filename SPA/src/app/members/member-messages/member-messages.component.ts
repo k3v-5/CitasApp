@@ -8,6 +8,7 @@ import {
 } from "@angular/core";
 import { FormsModule, NgForm } from "@angular/forms";
 import { TimeagoModule } from "ngx-timeago";
+import { ToastrService } from "ngx-toastr";
 import { MessageService } from "src/app/_services/message.service";
 
 @Component({
@@ -25,7 +26,10 @@ export class MemberMessagesComponent implements AfterViewChecked {
   sending = false;
   private lastCount = 0;
 
-  constructor(public messageService: MessageService) {}
+  constructor(
+    public messageService: MessageService,
+    private toastr: ToastrService
+  ) {}
 
   ngAfterViewChecked(): void {
     const el = this.scrollBox?.nativeElement;
@@ -47,6 +51,8 @@ export class MemberMessagesComponent implements AfterViewChecked {
       );
       this.messageForm?.reset();
       this.messageContent = "";
+    } catch {
+      this.toastr.error("No se pudo enviar el mensaje. Intenta de nuevo.");
     } finally {
       this.sending = false;
     }

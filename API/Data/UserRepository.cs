@@ -102,6 +102,11 @@ namespace API.Data
             return await _context.SaveChangesAsync() > 0;
         }
 
+        public bool HasChanges()
+        {
+            return _context.ChangeTracker.HasChanges();
+        }
+
         public void Update(AppUser user)
         {
             _context.Entry(user).State = EntityState.Modified;

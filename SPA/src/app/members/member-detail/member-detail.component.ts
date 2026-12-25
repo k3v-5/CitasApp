@@ -32,6 +32,7 @@ export class MemberDetailComponent implements OnInit, OnDestroy {
   images: GalleryItem[] = [];
   interestTags: string[] = [];
   activeTab: "Acerca" | "Intereses" | "Fotografías" | "Mensajes" = "Acerca";
+  private connectedOtherUser?: string;
 
   constructor(
     public membersService: MembersService,
@@ -74,6 +75,14 @@ export class MemberDetailComponent implements OnInit, OnDestroy {
     this.messageService.stopHubConnection();
   }
 
+  get isOwnProfile(): boolean {
+    return (
+      !!this.user?.username &&
+      !!this.member?.userName &&
+      this.user.username.toLowerCase() === this.member.userName.toLowerCase()
+    );
+  }
+
   get isLiked(): boolean {
     return this.member?.userName
       ? this.membersService.isLiked(this.member.userName)
@@ -109,10 +118,11 @@ export class MemberDetailComponent implements OnInit, OnDestroy {
 
   selectTab(tab: string) {
     const normalized = tab.toLowerCase();
-    if (normalized.includes("mensaje")) {
+    if (normalized.includes("mensaje") && !this.isOwnProfile) {
       this.activeTab = "Mensajes";
       this.connectMessageHub();
     } else {
+      this.connectedOtherUser = undefined;
       this.messageService.stopHubConnection();
       if (normalized.includes("interes")) {
         this.activeTab = "Intereses";
@@ -125,9 +135,11 @@ export class MemberDetailComponent implements OnInit, OnDestroy {
   }
 
   private connectMessageHub() {
-    if (this.user && this.member?.userName) {
-      this.messageService.createHubConnection(this.user, this.member.userName);
-    }
+    if (!this.user || !this.member?.userName || this.isOwnProfile) return;
+    const target = this.member.userName.toLowerCase();
+    if (this.connectedOtherUser === target) return;
+    this.connectedOtherUser = target;
+    this.messageService.createHubConnection(this.user, this.member.userName);
   }
 
   private parseInterests(raw?: string): string[] {

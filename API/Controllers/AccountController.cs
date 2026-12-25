@@ -18,6 +18,7 @@ namespace API.Controllers
         private readonly iTokenService _tokenService;
         private readonly IMapper _mapper;
         private readonly IPhotoService _photoService;
+        private readonly ILogger<AccountController> _logger;
 
         private const string USER_PASSWORD_ERROR_MESSAGE = "Usuario o contraseña incorrectos";
 
@@ -25,18 +26,24 @@ namespace API.Controllers
             DataContext context,
             iTokenService tokenService,
             IMapper mapper,
-            IPhotoService photoService)
+            IPhotoService photoService,
+            ILogger<AccountController> logger)
         {
             _context = context;
             _tokenService = tokenService;
             _mapper = mapper;
             _photoService = photoService;
+            _logger = logger;
         }
 
         [HttpPost("register")]
         public async Task<ActionResult<UserDto>> Register(RegisterDto registerDto)
         {
             var normalizedUsername = registerDto.UserName.Trim().ToLower();
+            var normalizedGender = registerDto.Gender?.Trim().ToLower();
+
+            if (normalizedGender != "female" && normalizedGender != "male")
+                return BadRequest("Género no válido. Selecciona 'female' o 'male'.");
 
             if (await UserExists(normalizedUsername))
                 return BadRequest("Ya existe ese nombre de usuario");
@@ -46,7 +53,10 @@ namespace API.Controllers
             using var hmac = new HMACSHA512();
 
             user.UserName = normalizedUsername;
-            user.Gender = registerDto.Gender?.Trim().ToLower();
+            user.KnownAs = registerDto.KnownAs.Trim();
+            user.City = registerDto.City.Trim();
+            user.Country = registerDto.Country.Trim();
+            user.Gender = normalizedGender;
             user.PasswordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));
             user.PasswordSalt = hmac.Key;
 
@@ -94,6 +104,9 @@ namespace API.Controllers
         [HttpPost("change-password")]
         public async Task<ActionResult> ChangePassword(ChangePasswordDto dto)
         {
+            if (dto.CurrentPassword == dto.NewPassword)
+                return BadRequest("La nueva contraseña debe ser diferente a la actual");
+
             var userId = User.GetUserId();
             var user = await _context.Users.FindAsync(userId);
             if (user == null) return NotFound();
@@ -123,7 +136,13 @@ namespace API.Controllers
 
             foreach (var photo in user.Photos.Where(p => !string.IsNullOrEmpty(p.PublicId)))
             {
-                await _photoService.DeletePhotoAsync(photo.PublicId);
+                var result = await _photoService.DeletePhotoAsync(photo.PublicId);
+                if (result.Error != null)
+                {
+                    _logger.LogWarning(
+                        "No se pudo eliminar la foto {PublicId} en Cloudinary al borrar la cuenta {UserId}: {Error}",
+                        photo.PublicId, userId, result.Error.Message);
+                }
             }
 
             var messages = await _context.Messages

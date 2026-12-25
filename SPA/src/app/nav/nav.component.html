@@ -33,7 +33,13 @@
     <!-- Right Controls -->
     <div class="dc-actions" *ngIf="accountService.currentUser$ | async as user; else guestActions">
       <div class="dc-profile">
-        <button type="button" class="dc-avatar-trigger" (click)="toggleMenu()">
+        <button
+          type="button"
+          class="dc-avatar-trigger"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="menuOpen"
+          (click)="toggleMenu()"
+        >
           <img
             [src]="user.photoUrl || './assets/user.png'"
             [alt]="user.knownAs || user.username"
@@ -138,6 +144,7 @@
           class="input"
           type="text"
           placeholder="Ej. misty"
+          autofocus
           required
         />
       </div>

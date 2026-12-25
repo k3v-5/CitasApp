@@ -68,6 +68,7 @@ public class UsersController : BaseApiController
 
         _mapper.Map(memberUpdateDto, user);
 
+        if (!_userRepository.HasChanges()) return NoContent();
         if (await _userRepository.SaveAllAsync()) return NoContent();
 
         return BadRequest("No se pudo realizar la operación");
